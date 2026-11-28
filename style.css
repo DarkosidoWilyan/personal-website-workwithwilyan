@@ -1454,6 +1454,24 @@ a.win__x:active,
   background: #111;
 }
 
+
+.bounce-debug {
+  position: fixed;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  z-index: 60;
+  padding: 6px 10px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--win);
+  box-shadow: var(--bevel), 2px 2px 0 rgb(24 38 64 / 0.24);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* ------------------------------------------------------------------ curse */
 
 .curse {
@@ -1562,21 +1580,6 @@ a.win__x:active,
   filter: drop-shadow(0 0 28px rgb(240 90 40 / 0.32));
 }
 
-.curse__bear .curse__fire {
-  position: absolute;
-  top: 16%;
-  width: 38%;
-  height: 35%;
-  object-fit: fill;
-  pointer-events: none;
-  filter: drop-shadow(0 0 7px #ffb000) drop-shadow(0 0 16px #f05a28);
-  transform-origin: 50% 100%;
-  animation: flame-flicker 520ms ease-in-out infinite alternate;
-}
-
-.curse__bear .curse__fire--left { left: 11%; }
-.curse__bear .curse__fire--right { right: 11%; animation-delay: -210ms; }
-
 .curse__line {
   opacity: 0;
   color: var(--white);
@@ -1632,11 +1635,6 @@ a.win__x:active,
   40% { transform: translate(4px, -2px) rotate(2deg); }
   60% { transform: translate(-3px, -1px) rotate(-1deg); }
   80% { transform: translate(2px, 1px) rotate(1deg); }
-}
-
-@keyframes flame-flicker {
-  from { transform: scaleX(0.9) scaleY(0.94) rotate(-3deg); }
-  to { transform: scaleX(1.08) scaleY(1.08) rotate(3deg); }
 }
 
 /* ----------------------------------------------------------------- taskbar */

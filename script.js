@@ -429,6 +429,7 @@ let beingThrown = false;
 let bounceCount = 0;
 let curseTriggered = false;
 let curseTimers = [];
+let bounceDebug = null;
 
 function say(text, ms = 5000) {
   if (!SAY) return;
@@ -454,6 +455,28 @@ function greeting() {
   return `Selamat ${part}! Welcome to Wilyan's desktop.`;
 }
 
+function updateBounceDebug() {
+  if (bounceDebug) bounceDebug.textContent = `Bounces: ${bounceCount}/${CURSE_BOUNCES}`;
+}
+
+function initBounceDebug() {
+  const localHost = ["localhost", "127.0.0.1"].includes(location.hostname) || location.hostname.endsWith("preview.devinapps.com");
+  if (!localHost) return;
+  bounceDebug = document.createElement("output");
+  bounceDebug.className = "bounce-debug";
+  document.body.appendChild(bounceDebug);
+  updateBounceDebug();
+}
+
+function registerBounce() {
+  bounceCount += 1;
+  updateBounceDebug();
+  BEAR.classList.remove("is-boing");
+  void BEAR.offsetWidth;
+  BEAR.classList.add("is-boing");
+  if (bounceCount === CURSE_BOUNCES) triggerCurse();
+}
+
 function initDrift() {
   const buddy = document.getElementById("buddy");
   let x = 0;
@@ -461,6 +484,7 @@ function initDrift() {
   let timer = null;
   let frame = 0;
   let lastBoing = 0;
+  let touchingWall = false;
 
   const bounds = () => {
     const area = buddy.offsetParent;
@@ -472,6 +496,9 @@ function initDrift() {
   const put = (nx, ny, secs = 0) => {
     const b = bounds();
     if (!b) return;
+    const hitWall = nx < 0 || nx > b.maxX || ny < 0 || ny > b.maxY;
+    if (hitWall && !touchingWall) registerBounce();
+    touchingWall = hitWall;
     x = Math.min(Math.max(nx, 0), b.maxX);
     y = Math.min(Math.max(ny, 0), b.maxY);
     buddy.style.setProperty("--drift", `${secs}s`);
@@ -515,26 +542,22 @@ function initDrift() {
       let hit = false;
       if (nx < 0 || nx > b.maxX) {
         nx = nx < 0 ? 0 : b.maxX;
-        vx = -vx * 0.8;
+        vx = -vx * 0.86;
         hit = true;
       }
       if (ny < 0 || ny > b.maxY) {
         ny = ny < 0 ? 0 : b.maxY;
-        vy = -vy * 0.8;
+        vy = -vy * 0.86;
         hit = true;
       }
       if (hit) {
-        BEAR.classList.remove("is-boing");
-        void BEAR.offsetWidth;
-        BEAR.classList.add("is-boing");
-        bounceCount += 1;
-        if (bounceCount === CURSE_BOUNCES) triggerCurse();
+        registerBounce();
         if (now - lastBoing > 2500) {
           say("Boing!", 1500);
           lastBoing = now;
         }
       }
-      const drag = Math.pow(0.9985, dt);
+      const drag = Math.pow(0.9992, dt);
       vx *= drag;
       vy *= drag;
       put(nx, ny);
@@ -642,6 +665,7 @@ function initCurse() {
 
 function initBuddy() {
   if (!BEAR) return;
+  initBounceDebug();
   initDrift();
   BEAR.addEventListener("click", () => {
     if (beingThrown) {
