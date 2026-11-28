@@ -7,7 +7,7 @@ const PRESETS = {
   '1:1': { w: 1080, h: 1080, safeBottom: 0 },
   '16:9': { w: 1920, h: 1080, safeBottom: 0 },
 };
-const DEFAULT = '9:16';
+const DEFAULT = '16:9';
 
 let out, state_, select, handleInput;
 let layoutKey = '';

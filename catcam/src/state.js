@@ -16,5 +16,5 @@ export const state = {
   headScale: 1,
   recording: false,
   rendering: false, // offline.js is rendering an uploaded video: the live loop pauses, state.video is that video's frame
-  frame: '9:16', // '9:16' | '1:1' | '16:9'
+  frame: '16:9', // '9:16' | '1:1' | '16:9'
 };

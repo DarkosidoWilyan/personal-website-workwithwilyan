@@ -9,10 +9,6 @@ import * as background from './background.js';
 import * as hands from './tracking/hands.js';
 import * as gestures from './gestures.js';
 import * as paws from './render/paws.js';
-import * as record from './record.js';
-import * as offline from './offline.js';
-import * as livelink from './livelink.js';
-import './obs-output.js';
 
 // Head wrappers: 2D is hidden while 3D is on (toolbar toggle); both hold the last pose
 // when the face is lost and fade out/in (see expressions.js). Closed_Fist hides both (gestures.js).
@@ -67,10 +63,10 @@ const bgDraw = { draw: background.draw };
 const handleDraw = { draw: frame.drawHandle }; // @handle text, above any replaced background
 
 export const modules = [
-  face, livelink, bgUpdate, frame, bgDraw, handleDraw, expressions,
+  face, bgUpdate, frame, bgDraw, handleDraw, expressions,
   headDraw(head2d, () => !scene3d.isActive()),
   headDraw(scene3d, () => true, false),
-  hands, gestures, pawsGated, record, offline,
+  hands, gestures, pawsGated,
 ];
 // Labels for the timing readout in main.js (press P), same order as the list above.
-export const moduleNames = ['face', 'iphone', 'bg segment', 'frame', 'bg draw', 'handle', 'expressions', 'head 2D', 'head 3D', 'hands', 'gestures', 'paws', 'record', 'offline'];
+export const moduleNames = ['face', 'bg segment', 'frame', 'bg draw', 'handle', 'expressions', 'head 2D', 'head 3D', 'hands', 'gestures', 'paws'];
