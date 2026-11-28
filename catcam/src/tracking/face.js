@@ -10,7 +10,7 @@ import * as tracker from './tracker.js';
 // leaves and the second stays, the second becomes main and keeps their cat (state.cat follows).
 // Coordinates: landmarks are MediaPipe's normalized video coords (unmirrored).
 // box is in #out canvas pixels, mirrored and cover-fitted like the drawn video (frame.js
-// then shifts box.cx into its crop; we rewrite box every frame so that shift is always fresh).
+// then shifts box.cx/box.cy into its crop; we rewrite box every frame so that shift is always fresh).
 const VERSION = '0.10.14';
 const WASM = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSION}/wasm`;
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';

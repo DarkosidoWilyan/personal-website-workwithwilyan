@@ -1,4 +1,5 @@
 // Cat paws: follow the palm when a hand is visible, otherwise rest beside the head.
+import { toOutput } from '../frame.js';
 const CATS = ['night', 'blush'];
 const SIDES = ['left', 'right']; // user's hand; in the mirrored view the left hand is on screen left
 const PAW_PALM_RATIO = 1.7;  // paw height relative to palm width
@@ -61,13 +62,6 @@ export async function init() {
   }));
 }
 
-// landmarks (normalized video, unmirrored) -> canvas pixels as drawn (cover-fit, mirrored)
-function toCanvas(v, lm) {
-  const W = out.width, H = out.height;
-  const s = Math.max(W / v.videoWidth, H / v.videoHeight);
-  const ox = (W - v.videoWidth * s) / 2, oy = (H - v.videoHeight * s) / 2;
-  return (i) => ({ x: W - (lm[i].x * v.videoWidth * s + ox), y: lm[i].y * v.videoHeight * s + oy });
-}
 
 export function update(state, now) {
   const a = art[state.cat];
@@ -84,7 +78,7 @@ export function update(state, now) {
 
     let target = null;
     if (held && state.video) {
-      const P = toCanvas(state.video, held.landmarks);
+      const P = (i) => toOutput(state, held.landmarks[i]);
       const palm = [0, 5, 9, 13, 17].map(P);
       const cx = palm.reduce((s, p) => s + p.x, 0) / palm.length;
       const cy = palm.reduce((s, p) => s + p.y, 0) / palm.length;

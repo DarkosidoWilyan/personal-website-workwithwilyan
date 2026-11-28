@@ -1,9 +1,8 @@
 // Hands-only controls. A gesture fires after it is held 500 ms at score >= 0.7; it then locks
-// for 1 s, and re-arms only after the hand changes gesture (so a held Victory records once).
+// for 1 s, and re-arms only after the hand changes gesture.
 // Head size: toolbar slider, or a deliberate two-hand pinch held 0.3 s (relative: moving the
 // pinches apart/together grows/shrinks from the current size). Saved to localStorage.
 // Registered after hands.js (reads state.hands) and before paws (see modules.js for the paw/head gates).
-import * as record from './record.js';
 import { toOutput } from './frame.js';
 
 const HOLD_MS = 500, LOCK_MS = 1000, MIN_SCORE = 0.7;
@@ -33,10 +32,6 @@ const ACTIONS = {
   Thumb_Up: (state) => {
     state.cat = state.cat === 'night' ? 'blush' : 'night';
     return `Cat: ${state.cat}`;
-  },
-  Victory: (state) => {
-    record.toggle();
-    return state.recording ? 'Recording stopped' : 'Recording starts';
   },
   Open_Palm: () => { pawsOn = !pawsOn; return `Paws ${pawsOn ? 'follow hands' : 'at rest'}`; },
   Closed_Fist: () => { headOn = !headOn; return `Head ${headOn ? 'shown' : 'hidden'}`; },
