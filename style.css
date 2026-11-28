@@ -1429,6 +1429,10 @@ a.win__x:active,
 .ico--cat {
   width: 50px;
   height: 50px;
+  padding: 4px;
+  border: var(--line);
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--slate), var(--blue));
   object-fit: contain;
   filter: drop-shadow(2px 3px 0 rgb(24 38 64 / 0.22));
 }
@@ -1558,22 +1562,20 @@ a.win__x:active,
   filter: drop-shadow(0 0 28px rgb(240 90 40 / 0.32));
 }
 
-.curse__fire {
+.curse__bear .curse__fire {
   position: absolute;
-  top: 19%;
-  width: 18%;
-  height: 24%;
-  background:
-    radial-gradient(circle at 50% 72%, #fff8a8 0 10%, #ffd23f 22%, transparent 38%),
-    radial-gradient(circle at 50% 65%, #ffb000 0 28%, #f05a28 52%, transparent 72%);
-  clip-path: polygon(50% 0, 68% 20%, 84% 43%, 78% 76%, 50% 100%, 22% 76%, 16% 43%, 32% 20%);
+  top: 16%;
+  width: 38%;
+  height: 35%;
+  object-fit: fill;
+  pointer-events: none;
   filter: drop-shadow(0 0 7px #ffb000) drop-shadow(0 0 16px #f05a28);
   transform-origin: 50% 100%;
-  animation: flame-flicker 420ms ease-in-out infinite alternate;
+  animation: flame-flicker 520ms ease-in-out infinite alternate;
 }
 
-.curse__fire--left { left: 21%; }
-.curse__fire--right { right: 21%; animation-delay: -180ms; }
+.curse__bear .curse__fire--left { left: 11%; }
+.curse__bear .curse__fire--right { right: 11%; animation-delay: -210ms; }
 
 .curse__line {
   opacity: 0;
