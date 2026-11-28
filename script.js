@@ -23,6 +23,10 @@ const START_MENU = document.getElementById("start-menu");
 const WINS = Array.from(document.querySelectorAll("[data-win]"));
 const FOLDERS = Array.from(document.querySelectorAll("#menu-works .folder"));
 const BOOT_KEY = "wilyan-desktop-booted";
+const CURSE = document.getElementById("curse");
+const CURSE_BECOME = document.getElementById("curse-become");
+const CURSE_SKIP = document.getElementById("curse-skip");
+const CURSE_BOUNCES = 27;
 
 const GAP = 16;
 let zTop = 10;
@@ -114,6 +118,7 @@ function openWin(win, { focus = true, target = null } = {}) {
     if (body) body.scrollTop = 0;
     place(win);
   }
+  if (win.id === "catcam") startCatcam(win);
   win.classList.remove("is-min");
   raise(win, { focus });
   if (target && target !== win) {
@@ -138,7 +143,24 @@ function closeWin(win) {
   opened.splice(opened.indexOf(win), 1);
   stack.splice(stack.indexOf(win), 1);
   win.classList.remove("is-open", "is-min");
+  if (win.id === "catcam") stopCatcam(win);
   afterHide(win);
+}
+
+function startCatcam(win) {
+  const frame = win.querySelector(".catcam__frame");
+  if (frame && frame.dataset.active !== "1") {
+    frame.src = frame.dataset.src;
+    frame.dataset.active = "1";
+  }
+}
+
+function stopCatcam(win) {
+  const frame = win.querySelector(".catcam__frame");
+  if (frame?.src) {
+    frame.src = "about:blank";
+    delete frame.dataset.active;
+  }
 }
 
 function minimizeWin(win) {
@@ -310,7 +332,9 @@ function initKeyboard() {
 
     if (e.key === "Escape") {
       e.preventDefault();
-      if (!START_MENU.hidden) {
+      if (CURSE && !CURSE.hidden) {
+        closeCurse();
+      } else if (!START_MENU.hidden) {
         toggleStart(false);
         START.focus();
       } else {
@@ -402,6 +426,9 @@ let buddyReady = false;
 let sayTimer = null;
 let tip = 0;
 let beingThrown = false;
+let bounceCount = 0;
+let curseTriggered = false;
+let curseTimers = [];
 
 function say(text, ms = 5000) {
   if (!SAY) return;
@@ -500,6 +527,8 @@ function initDrift() {
         BEAR.classList.remove("is-boing");
         void BEAR.offsetWidth;
         BEAR.classList.add("is-boing");
+        bounceCount += 1;
+        if (bounceCount === CURSE_BOUNCES) triggerCurse();
         if (now - lastBoing > 2500) {
           say("Boing!", 1500);
           lastBoing = now;
@@ -564,6 +593,51 @@ function initDrift() {
 
   put(bounds() ? bounds().maxX * 0.92 : 0, bounds() ? bounds().maxY * 0.8 : 0);
   schedule(2500);
+}
+
+function clearCurseTimers() {
+  curseTimers.forEach(clearTimeout);
+  curseTimers = [];
+}
+
+function closeCurse() {
+  if (!CURSE) return;
+  clearCurseTimers();
+  CURSE.hidden = true;
+  CURSE.classList.remove("is-cracked", "is-angry", "is-speaking");
+}
+
+function openCatFromCurse() {
+  closeCurse();
+  openWin(winFor("catcam"));
+}
+
+function triggerCurse() {
+  if (curseTriggered || !CURSE) return;
+  curseTriggered = true;
+  clearTimeout(sayTimer);
+  if (SAY) SAY.hidden = true;
+  CURSE.hidden = false;
+  CURSE.classList.add("is-cracked");
+  CURSE_SKIP?.focus({ preventScroll: true });
+
+  const crackMs = reducedMotion.matches ? 350 : 1800;
+  const speakMs = reducedMotion.matches ? 650 : 3000;
+  const openMs = reducedMotion.matches ? 1400 : 7200;
+  curseTimers = [
+    setTimeout(() => {
+      CURSE.classList.remove("is-cracked");
+      CURSE.classList.add("is-angry");
+    }, crackMs),
+    setTimeout(() => CURSE.classList.add("is-speaking"), speakMs),
+    setTimeout(openCatFromCurse, openMs),
+  ];
+}
+
+function initCurse() {
+  if (!CURSE) return;
+  CURSE_SKIP?.addEventListener("click", closeCurse);
+  CURSE_BECOME?.addEventListener("click", openCatFromCurse);
 }
 
 function initBuddy() {
@@ -632,6 +706,7 @@ if (SCREEN && TASKS && START && START_MENU && WINS.length > 0) {
   initStart();
   initClock();
   initBuddy();
+  initCurse();
   initKeyboard();
   initCopyEmail();
 

@@ -661,8 +661,10 @@ a.win__x:active,
   width: 96px;
   min-height: 92px;
   padding: 8px 4px;
-  border: 2px dashed transparent;
+  border: var(--line);
   border-radius: 4px;
+  background: linear-gradient(180deg, var(--white), var(--win));
+  box-shadow: var(--bevel), 3px 3px 0 rgb(24 38 64 / 0.22);
   color: var(--ink);
   text-align: center;
   text-decoration: none;
@@ -670,8 +672,8 @@ a.win__x:active,
 
 .icon:hover,
 .icon:focus-visible {
-  border-color: var(--ink-mute);
-  background: rgb(47 128 237 / 0.24);
+  border-color: var(--ink);
+  background: linear-gradient(180deg, var(--paper), var(--slate));
   outline: none;
 }
 
@@ -1422,6 +1424,219 @@ a.win__x:active,
   text-align: center;
 }
 
+/* ---------------------------------------------------------------- cat cam */
+
+.ico--cat {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  filter: drop-shadow(2px 3px 0 rgb(24 38 64 / 0.22));
+}
+
+.win--catcam { --w: 920px; }
+
+.win__body--catcam {
+  height: min(68vh, 700px);
+  padding: 0;
+  border: var(--line);
+  background: #111;
+}
+
+.catcam__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #111;
+}
+
+/* ------------------------------------------------------------------ curse */
+
+.curse {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #02030a;
+  color: var(--white);
+  font-family: var(--font-ui);
+}
+
+.curse[hidden] {
+  display: none;
+}
+
+.curse__skip {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  z-index: 2;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--white);
+  font: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.curse__stage {
+  display: grid;
+  place-items: center;
+  width: min(92vw, 620px);
+  text-align: center;
+}
+
+.curse__crack,
+.curse__angry {
+  display: none;
+  place-items: center;
+  gap: var(--sp-4);
+}
+
+.curse.is-cracked .curse__crack,
+.curse.is-angry .curse__angry {
+  display: grid;
+  animation: pop 420ms var(--ease);
+}
+
+.curse__helmet {
+  position: relative;
+  width: min(48vw, 280px);
+  animation: crack-shake 700ms 110ms both;
+}
+
+.curse__helmet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.curse__helmet svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.curse__helmet path {
+  fill: none;
+  stroke: #d7f5ff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  filter: drop-shadow(0 0 5px #2f80ed);
+  animation: crack-draw 900ms ease-out forwards;
+}
+
+.curse__helmet path:nth-child(2) { animation-delay: 140ms; }
+.curse__helmet path:nth-child(3) { animation-delay: 240ms; }
+.curse__helmet path:nth-child(4) { animation-delay: 340ms; }
+.curse__helmet path:nth-child(5) { animation-delay: 440ms; }
+
+.curse__crack p {
+  color: #9fd0ff;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.curse__bear {
+  position: relative;
+  width: min(64vw, 350px);
+}
+
+.curse__bear img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 28px rgb(240 90 40 / 0.32));
+}
+
+.curse__fire {
+  position: absolute;
+  top: 19%;
+  width: 18%;
+  height: 24%;
+  background:
+    radial-gradient(circle at 50% 72%, #fff8a8 0 10%, #ffd23f 22%, transparent 38%),
+    radial-gradient(circle at 50% 65%, #ffb000 0 28%, #f05a28 52%, transparent 72%);
+  clip-path: polygon(50% 0, 68% 20%, 84% 43%, 78% 76%, 50% 100%, 22% 76%, 16% 43%, 32% 20%);
+  filter: drop-shadow(0 0 7px #ffb000) drop-shadow(0 0 16px #f05a28);
+  transform-origin: 50% 100%;
+  animation: flame-flicker 420ms ease-in-out infinite alternate;
+}
+
+.curse__fire--left { left: 21%; }
+.curse__fire--right { right: 21%; animation-delay: -180ms; }
+
+.curse__line {
+  opacity: 0;
+  color: var(--white);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 12px rgb(240 90 40 / 0.55);
+  transform: translateY(8px);
+  transition: opacity 360ms var(--ease), transform 360ms var(--ease);
+}
+
+.curse__line--mad {
+  color: #ffd23f;
+}
+
+.curse.is-speaking .curse__line {
+  opacity: 1;
+  transform: none;
+}
+
+.curse.is-speaking .curse__line:nth-of-type(2) {
+  transition-delay: 500ms;
+}
+
+.curse__become {
+  padding: 10px 20px;
+  border: var(--line);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd23f, #f05a28);
+  box-shadow: 0 0 22px rgb(240 90 40 / 0.4);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 360ms var(--ease) 950ms, transform 360ms var(--ease) 950ms;
+}
+
+.curse.is-speaking .curse__become {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes crack-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes crack-shake {
+  0%, 100% { transform: translate(0) rotate(0); }
+  20% { transform: translate(-5px, 2px) rotate(-2deg); }
+  40% { transform: translate(4px, -2px) rotate(2deg); }
+  60% { transform: translate(-3px, -1px) rotate(-1deg); }
+  80% { transform: translate(2px, 1px) rotate(1deg); }
+}
+
+@keyframes flame-flicker {
+  from { transform: scaleX(0.9) scaleY(0.94) rotate(-3deg); }
+  to { transform: scaleX(1.08) scaleY(1.08) rotate(3deg); }
+}
+
 /* ----------------------------------------------------------------- taskbar */
 
 .js .taskbar {
@@ -1643,6 +1858,12 @@ a.win__x:active,
     left: 6px !important;
     width: auto;
     max-height: none;
+  }
+
+  .win__body--catcam {
+    height: auto;
+    min-height: 0;
+    flex: 1;
   }
 
   .js .win[data-win] .win__bar {
