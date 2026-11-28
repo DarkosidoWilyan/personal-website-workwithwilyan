@@ -429,7 +429,6 @@ let beingThrown = false;
 let bounceCount = 0;
 let curseTriggered = false;
 let curseTimers = [];
-let bounceDebug = null;
 
 function say(text, ms = 5000) {
   if (!SAY) return;
@@ -455,22 +454,12 @@ function greeting() {
   return `Selamat ${part}! Welcome to Wilyan's desktop.`;
 }
 
-function updateBounceDebug() {
-  if (bounceDebug) bounceDebug.textContent = `Bounces: ${bounceCount}/${CURSE_BOUNCES}`;
-}
-
-function initBounceDebug() {
-  const localHost = ["localhost", "127.0.0.1"].includes(location.hostname) || location.hostname.endsWith("preview.devinapps.com");
-  if (!localHost) return;
-  bounceDebug = document.createElement("output");
-  bounceDebug.className = "bounce-debug";
-  document.body.appendChild(bounceDebug);
-  updateBounceDebug();
+function isLocalPreview() {
+  return ["localhost", "127.0.0.1"].includes(location.hostname) || location.hostname.endsWith("preview.devinapps.com");
 }
 
 function registerBounce() {
   bounceCount += 1;
-  updateBounceDebug();
   BEAR.classList.remove("is-boing");
   void BEAR.offsetWidth;
   BEAR.classList.add("is-boing");
@@ -661,11 +650,13 @@ function initCurse() {
   if (!CURSE) return;
   CURSE_SKIP?.addEventListener("click", closeCurse);
   CURSE_BECOME?.addEventListener("click", openCatFromCurse);
+  if (isLocalPreview() && new URLSearchParams(location.search).has("curse-preview")) {
+    setTimeout(triggerCurse, 1400);
+  }
 }
 
 function initBuddy() {
   if (!BEAR) return;
-  initBounceDebug();
   initDrift();
   BEAR.addEventListener("click", () => {
     if (beingThrown) {
