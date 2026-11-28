@@ -2,34 +2,89 @@
   "player": {
     "name": "Mohammad Wildan Yanuar",
     "class": "Product Manager",
-    "tagline": "I build and ship fintech products at ALAMI. Started as a backend developer, moved to deciding what gets built.",
+    "tagline": "I move teams onto new systems without stopping the work that runs on them. Started as a backend developer, moved to deciding what gets built.",
     "location": "Jakarta, Indonesia",
     "resumeUrl": "/resume.pdf",
     "available": true,
-    "availabilityNote": "Jakarta — hybrid, remote, or on-site"
+    "availabilityNote": "Jakarta · hybrid, remote, or on-site"
   },
   "stats": [
-    { "skill": "Product Management", "level": 4, "note": "4+ yrs, fintech / lending" },
-    { "skill": "Regulatory Compliance", "level": 4, "note": "OJK — lending, AML, onboarding" },
-    { "skill": "Project Management", "level": 4, "note": "" },
-    { "skill": "Requirements & UAT", "level": 4, "note": "Core banking, AML systems" },
-    { "skill": "Communication", "level": 4, "note": "" },
-    { "skill": "Leadership", "level": 3, "note": "" },
-    { "skill": "Benchmarking", "level": 3, "note": "" }
+    {
+      "skill": "Product Management",
+      "level": 4,
+      "note": "4+ yrs, from requirements to launch"
+    },
+    {
+      "skill": "Data Migration",
+      "level": 4,
+      "note": "Oracle to Jurnal, 100% of journal vouchers moved"
+    },
+    {
+      "skill": "Requirements & UAT",
+      "level": 4,
+      "note": "Accounting, core banking and AML systems"
+    },
+    {
+      "skill": "Systems Integration",
+      "level": 3,
+      "note": "MINA to Jurnal, systems around a core banking migration"
+    },
+    {
+      "skill": "Regulatory Compliance",
+      "level": 4,
+      "note": "OJK requirements, AML"
+    },
+    {
+      "skill": "Project Management",
+      "level": 4,
+      "note": ""
+    },
+    {
+      "skill": "Communication",
+      "level": 4,
+      "note": ""
+    },
+    {
+      "skill": "Leadership",
+      "level": 3,
+      "note": ""
+    }
   ],
   "quests": [
     {
       "id": "accounting-migration",
       "title": "The Accounting Migration",
       "status": "complete",
-      "era": "ALAMI · Associate Product Manager",
-      "situation": "Oracle's accounting platform cost the company IDR 2–5 billion a year — finance needed a cheaper system without breaking a live, audited ledger.",
-      "task": "Migrate every financial record from Oracle to Jurnal before the Oracle contract expired, with full data integrity and zero disruption to daily accounting.",
-      "action": "Mapped every Oracle use case to its Jurnal equivalent, extracted and backed up the full historical dataset, ran weekly sync meetings to unblock engineering, verified migrated records line by line, wrote the integration requirements between the internal MINA system and Jurnal, and trained the finance team before cutover.",
-      "result": "100% of journal vouchers migrated and verified, the MINA–Jurnal integration shipped cleanly, and the team was fully live on Jurnal a month before the Oracle contract ended.",
+      "era": "ALAMI · Associate Product Manager · 2025",
+      "situation": "Oracle's accounting platform cost the company about IDR 2 billion a year, and finance needed a cheaper system.",
+      "task": "Move every financial record from Oracle to Jurnal before the Oracle contract expired, keep all the data, and get every user working in Jurnal.",
+      "action": "Set the migration timeline, listed every Oracle use case Jurnal had to cover, extracted and backed up all Oracle data, mapped the data from Oracle to Jurnal and checked it for accuracy, wrote the integration requirements between MINA (the internal system) and Jurnal, set Jurnal up, and gave users access and tutorials. A weekly meeting kept progress visible and settled the hard problems.",
+      "result": "100% of journal vouchers migrated, the MINA to Jurnal integration running, and the team live on Jurnal a month before the Oracle contract ended.",
       "party": "Led end-to-end",
-      "loot": ["Accounting Systems", "Data Migration", "Change Management"],
-      "xp": "~IDR 1.6 billion saved in annual operating cost",
+      "loot": [
+        "Accounting Systems",
+        "Data Migration",
+        "Systems Integration"
+      ],
+      "xp": "Annual cost cut from about IDR 2 billion to IDR 383 million, saving ~IDR 1.6 billion a year",
+      "link": ""
+    },
+    {
+      "id": "regulatory-deadline",
+      "title": "The Two-Month Deadline",
+      "status": "complete",
+      "era": "ALAMI · Associate Product Manager · Oct to Dec 2023",
+      "situation": "Indonesia's financial regulator (OJK) reviewed a partner financing program and gave the company 2 months to make three changes: run its own credit scoring, have beneficiaries register directly on the platform, and have beneficiaries sign their contracts digitally themselves.",
+      "task": "Write requirements that met all three and could ship within 2 months, and prepare the product documents for the regulator.",
+      "action": "Mapped which flows had to change with the stakeholders involved, agreed with the engineering lead what had to ship before the deadline and what could follow, wrote the requirements, and helped produce the demo video the compliance team sent to the regulator.",
+      "result": "Delivered by 10 December 2023, covering every requirement, with the product documents in on time. Lesson: on a tight deadline, get sign-off on scope early, because requests kept changing.",
+      "party": "Led",
+      "loot": [
+        "Regulatory Compliance",
+        "Scope Management",
+        "Requirements"
+      ],
+      "xp": "Every regulator requirement met within the 2-month deadline",
       "link": ""
     },
     {
@@ -37,72 +92,145 @@
       "title": "The Core Banking Campaign",
       "status": "complete",
       "era": "ALAMI · Associate Product Manager",
-      "objective": "Support a strategic Core Banking migration by defining requirements for the supporting AML system and running UAT.",
-      "party": "Supporting role on a strategic migration",
-      "loot": ["AML", "Requirements", "UAT"],
-      "xp": "~IDR 5.8 billion saved annually (programme-level)",
+      "objective": "Keep the systems around the core running through a core banking migration: wrote requirements for the connected anti-money-laundering (AML) system and led UAT after cutover.",
+      "party": "One of several product managers on the program",
+      "loot": [
+        "AML",
+        "Requirements",
+        "UAT"
+      ],
+      "xp": "~IDR 5.8 billion saved a year (program-level)",
       "link": ""
     },
     {
-      "id": "bcf-launch",
-      "title": "Business Capital Financing",
+      "id": "bill-payments",
+      "title": "The Bill Payment Quest",
       "status": "complete",
-      "era": "ALAMI · Associate Product Manager",
-      "objective": "Own technical development and launch of a new financing product from zero.",
-      "party": "Product owner",
-      "loot": ["0-to-1 Product", "Financing", "Go-to-Market"],
-      "xp": "IDR 12.9 billion financed and IDR 307.8 million in fees in the initial phase",
+      "era": "ALAMI (Hijra app) · Associate Product Manager · 2023",
+      "situation": "Only 16% of the app's monthly active users made a transaction, because there were few transaction products.",
+      "task": "Add mobile top-up and data packages, working with the design, operations and biller partner teams.",
+      "action": "Wrote the requirements, closed the error cases the earlier designs missed with the designers, and ran testing with the biller partner before launch.",
+      "result": "Launched and became one of the app's top transaction products, averaging 300+ transactions a month. It launched later than planned. Lesson: set clear priorities for each engineer.",
+      "party": "Led requirements and partner testing",
+      "loot": [
+        "Payments",
+        "Partner Integration",
+        "Requirements"
+      ],
+      "xp": "300+ transactions a month",
+      "link": ""
+    },
+    {
+      "id": "fos-launch",
+      "title": "The Launch Unblock",
+      "status": "complete",
+      "era": "ALAMI (Hijra app) · Associate Product Manager · 2023",
+      "objective": "Get the Financing Origination System, an internal system that processes financing up to disbursement, from built to in use: ran the stakeholder demo, prioritized the fix list, and wrote requirements for manual application entry so the system could be used without waiting for the customer app.",
+      "party": "Led the stakeholder demo",
+      "loot": [
+        "Internal Tools",
+        "Stakeholder Demo",
+        "Prioritization"
+      ],
+      "xp": "Manual entry shipped in 1 sprint (about 2 weeks); 70% of test users onboarded and gave feedback",
       "link": ""
     },
     {
       "id": "agreement-update",
       "title": "Updating Agreement Document",
       "status": "complete",
-      "era": "ALAMI · Associate Product Manager",
-      "situation": "ALAMI's Funder umbrella agreement needed updating — new consumer data protection clauses, updated bondholder meeting terms, and other regulatory changes all had to be folded in.",
-      "task": "Get every Funder onto the new umbrella agreement without breaking their existing one or blocking anyone from signing.",
-      "action": "Wrote the requirements for the new agreement content and how Funders would access and sign it, ran a cost analysis for the rollout, mapped the downside risks and who was authorized to sign, released the new agreement in staged batches to limit blast radius, and built the Funder-facing communication explaining what changed and why they needed to re-sign.",
-      "result": "New Funders are fully on the updated agreement; most existing Funders are still on the old one while the team weighs trimming the content further to cut the cost of repeated signature rounds.",
+      "era": "ALAMI · Associate Product Manager · 2025",
+      "situation": "The Funder umbrella agreement needed new clauses: consumer data protection updates, terms for the general meeting of fund recipients, and other regulatory changes.",
+      "task": "Get Funders onto the new agreement without removing their existing one or blocking anyone from signing.",
+      "action": "Wrote the requirements for the new content and how Funders access and sign it, ran a cost analysis, mapped the risks and who is allowed to sign, released the new agreement to small batches of users first, and wrote the Funder announcement.",
+      "result": "New Funders sign the new agreement. Most existing Funders are still on the old one while the team considers trimming the content to cut the cost of repeated signing.",
       "party": "Led",
-      "loot": ["Umbrella Agreement", "Requirements", "Funder Communications"],
+      "loot": [
+        "Agreements",
+        "Requirements",
+        "Staged Release"
+      ],
       "xp": "",
       "link": ""
     },
     {
-      "id": "onboarding-redesign",
-      "title": "Onboarding Under New Regulation",
+      "id": "credit-score-rollout",
+      "title": "The Credit Score Rollout",
       "status": "complete",
-      "era": "ALAMI · Associate Product Manager",
-      "situation": "ALAMI had rolled out a new internal credit score, but Funders — who make the final financing call — hadn't been told what it meant for their exposure.",
-      "task": "Design and ship a notification flow that told Funders about the new credit scoring model and what would change for them.",
-      "action": "Wrote the requirements for how the new credit score would surface to Funders, tested the flow engineering built against it, and drafted the Funder-facing email announcing the change.",
-      "result": "Funders got clear, timely information about the credit score change, which kept complaints about it to a minimum.",
+      "era": "ALAMI · Associate Product Manager · 2025",
+      "situation": "The risk team's new credit scoring model (ALGO) was live internally, but Funders had not been told what it meant for them.",
+      "task": "Show the new score to Funders and tell them what would change.",
+      "action": "Wrote the requirements for how the new score appears to Funders, tested the flow engineering built, and wrote the Funder email announcing the change.",
+      "result": "Application rating went from a few parameters to 40+, and Funders received the change with few complaints.",
       "party": "Led",
-      "loot": ["Credit Scoring", "Requirements", "Funder Communications"],
-      "xp": "Minimal Funder complaints after the change shipped",
+      "loot": [
+        "Credit Scoring",
+        "Requirements",
+        "Funder Communications"
+      ],
+      "xp": "40+ rating parameters; few Funder complaints",
       "link": ""
     }
   ],
   "worldMap": [
-    { "year": "2017", "title": "Information Systems, University of Indonesia", "note": "Sarjana — through Sep 2021" },
-    { "year": "2017", "title": "Staff, FUKI Fasilkom UI", "note": "Syiar department — first taste of shipping to an audience" },
-    { "year": "2020", "title": "Backend Developer Intern, PT Inovasi Digital Garuda Wirakarsa", "note": "Built the foundation API for an accounting system" },
-    { "year": "2021", "title": "Product Manager Intern, ALAMI", "note": "The switch from building to deciding" },
-    { "year": "2022", "title": "Associate Product Manager, ALAMI", "note": "" },
-    { "year": "2026", "title": "Product Manager, ALAMI", "note": "" }
+    {
+      "year": "2017",
+      "title": "Information Systems, University of Indonesia",
+      "note": "Sarjana · through Sep 2021"
+    },
+    {
+      "year": "2017",
+      "title": "Staff, FUKI Fasilkom UI",
+      "note": "Syiar department · first taste of shipping to an audience"
+    },
+    {
+      "year": "2020",
+      "title": "Backend Developer Intern, PT Inovasi Digital Garuda Wirakarsa",
+      "note": "Built the foundation API for an accounting system"
+    },
+    {
+      "year": "2021",
+      "title": "Product Manager Intern, ALAMI",
+      "note": "The switch from building to deciding"
+    },
+    {
+      "year": "2022",
+      "title": "Associate Product Manager, ALAMI",
+      "note": ""
+    },
+    {
+      "year": "2026",
+      "title": "Product Manager, ALAMI",
+      "note": ""
+    }
   ],
   "currentQuest": {
-    "title": "NotoArta — money tracker for couples",
+    "title": "NotoArta · money tracker for couples",
     "link": "https://notoarta.com",
-    "note": "One of the main factor of short lived relationship is about finance, alignment between each other is the key here. NotoArta gives couples one shared space to track household income, spending and personal wallets, without bank account access."
+    "note": "Built for couples who want to plan money together. NotoArta gives couples one shared space to track household income, spending and personal wallets, without bank account access."
   },
   "languages": [
-    { "name": "Indonesian", "level": "Native" },
-    { "name": "English", "level": "Professional working" }
+    {
+      "name": "Indonesian",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Professional working"
+    }
   ],
   "contact": [
-    { "label": "Email", "url": "mailto:workwithwilyan@gmail.com" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/mwildanyanuar/" },
-    { "label": "GitHub", "url": "https://github.com/DarkosidoWilyan" }
+    {
+      "label": "Email",
+      "url": "mailto:workwithwilyan@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mwildanyanuar/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/DarkosidoWilyan"
+    }
   ]
 }
