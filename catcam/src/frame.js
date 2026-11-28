@@ -12,8 +12,11 @@ const DEFAULT = '16:9';
 let out, state_, select, handleInput;
 let layoutKey = '';
 let lastBoxCx = NaN; // box.cx value we last wrote; a different value means face.js wrote a fresh one
+let lastBoxCy = NaN; // box.cy value we last wrote
 let rawCx = 0;       // face centre in cover space (before our crop shift)
+let rawCy = 0;
 let drawL = 0;       // left edge of the drawn video in #out pixels
+let drawT = 0;       // top edge of the drawn video in #out pixels
 let showVideo = true; // false in background.js head-only modes
 
 const preset = (state) => PRESETS[state.frame] || PRESETS[DEFAULT];
@@ -83,31 +86,42 @@ export function update(state) {
   const g = cover(p, v);
 
   // Crop: slide the mirrored video so the face centre (or the middle of two faces) sits at the
-  // middle of the frame. face.js rewrites every visible box each frame, so box.cx is unshifted here.
+  // middle of the frame. face.js rewrites every visible box each frame, so box.cx/box.cy are unshifted here.
   drawL = g.x0;
+  drawT = g.y0;
   const box = state.face.box;
   const second = state.faces?.[1];
   if (state.face.visible) {
     if (box.cx !== lastBoxCx) rawCx = box.cx;
-    const centre = second?.visible ? (rawCx + second.box.cx) / 2 : rawCx;
-    drawL = Math.min(0, Math.max(p.w - g.w, p.w / 2 - centre + g.x0));
+    if (box.cy !== lastBoxCy) rawCy = box.cy;
+    const centreX = second?.visible ? (rawCx + second.box.cx) / 2 : rawCx;
+    const centreY = second?.visible ? (rawCy + second.box.cy) / 2 : rawCy;
+    drawL = Math.min(0, Math.max(p.w - g.w, p.w / 2 - centreX + g.x0));
+    drawT = Math.min(0, Math.max(p.h - g.h, p.h / 2 - centreY + g.y0));
     box.cx = rawCx + (drawL - g.x0); // move the cat into the same space as the video
+    box.cy = rawCy + (drawT - g.y0);
     lastBoxCx = box.cx;
+    lastBoxCy = box.cy;
   } else if (second?.visible) {
     drawL = Math.min(0, Math.max(p.w - g.w, p.w / 2 - second.box.cx + g.x0));
+    drawT = Math.min(0, Math.max(p.h - g.h, p.h / 2 - second.box.cy + g.y0));
   }
-  if (second?.visible) second.box.cx += drawL - g.x0;
+  if (second?.visible) {
+    second.box.cx += drawL - g.x0;
+    second.box.cy += drawT - g.y0;
+  }
 }
 
-/** Left edge of the drawn (mirrored) video in #out pixels, after the crop. Valid after update(). */
+/** Left/top edge of the drawn (mirrored) video in #out pixels, after the crop. Valid after update(). */
 export const videoLeft = () => drawL;
+export const videoTop = () => drawT;
 
 // Maps a MediaPipe landmark (normalized, unmirrored video coords) to #out pixels, after the crop.
 export function toOutput(state, lm) {
   const v = state.video;
   if (!v || !v.videoWidth) return null;
   const g = cover(preset(state), v);
-  return { x: drawL + g.w * (1 - lm.x), y: g.y0 + g.h * lm.y };
+  return { x: drawL + g.w * (1 - lm.x), y: drawT + g.h * lm.y };
 }
 
 export function draw(ctx, state) {
@@ -120,7 +134,7 @@ export function draw(ctx, state) {
     ctx.save();
     ctx.translate(drawL + g.w, 0);
     ctx.scale(-1, 1); // mirror
-    ctx.drawImage(v, 0, g.y0, g.w, g.h);
+    ctx.drawImage(v, 0, drawT, g.w, g.h);
     ctx.restore();
   }
 }

@@ -8,7 +8,7 @@
 // The video crop comes from frame.js (videoLeft()); draw() runs after frame.update.
 // modules.js still splits this module: update() (segmentation) early, draw() after frame.draw.
 import { ImageSegmenter, FilesetResolver } from '@mediapipe/tasks-vision';
-import { videoLeft, setShowVideo } from './frame.js';
+import { videoLeft, videoTop, setShowVideo } from './frame.js';
 import * as tracker from './tracking/tracker.js';
 
 const VERSION = '0.10.14';
@@ -22,7 +22,7 @@ let segmenter, viaWorker = false, out, state_;
 let mode = 'real', solidColor = '#2b2b3a', bgImage = null;
 let maskCanvas, mctx, haveMask = false, invert = false, frameCount = 0, lastSeg = -1;
 let tmp, tctx, small, sctx;
-let drawL = 0;
+let drawL = 0, drawT = 0;
 let injectedMask = null; // offline.js: mask for this exact frame
 
 /** offline.js: person mask for the next update() ({w, h, data} as the worker sends it). */
@@ -155,7 +155,7 @@ function drawVideo(c, v, g) {
   c.save();
   c.translate(drawL + g.w, 0);
   c.scale(-1, 1);
-  c.drawImage(v, 0, g.y0, g.w, g.h);
+  c.drawImage(v, 0, drawT, g.w, g.h);
   c.restore();
 }
 
@@ -193,6 +193,7 @@ export function draw(ctx, state) {
   const v = state.video;
   if (!v || v.readyState < 2) return;
   drawL = videoLeft(); // frame.js has cropped this frame already (draw runs after frame.update)
+  drawT = videoTop();
   const W = out.width, H = out.height, g = cover(v);
   const cleanup = (state.faces?.length ? state.faces : [state.face]).some((f) => f.visible);
 
@@ -225,7 +226,7 @@ export function draw(ctx, state) {
   tctx.translate(drawL + g.w, 0);
   tctx.scale(-1, 1);
   tctx.imageSmoothingEnabled = true; tctx.imageSmoothingQuality = 'high';
-  tctx.drawImage(maskCanvas, 0, g.y0, g.w, g.h);
+  tctx.drawImage(maskCanvas, 0, drawT, g.w, g.h);
   tctx.restore();
   if (cleanup) {
     tctx.globalCompositeOperation = 'destination-out';
