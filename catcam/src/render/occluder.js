@@ -27,14 +27,14 @@ export function createOccluder() {
   return {
     mesh,
     // lm: normalized video landmarks. d: face distance (cm). Camera looks down -z, vertical FOV tanHalf.
-    update(lm, { d, tanHalf, aspect, vw, vh }) {
+    update(lm, { d, tanHalf, aspect, vw, vh, cropX = 0, cropY = 0 }) {
       const P = geo.attributes.position.array;
       const cmPerPx = (2 * tanHalf * d) / vh;
       const n = Math.min(lm.length, count);
       for (let i = 0; i < n; i++) {
         const depth = d + lm[i].z * vw * cmPerPx + PUSH_CM; // smaller z = closer to camera
-        P[i * 3] = (2 * lm[i].x - 1) * tanHalf * aspect * depth;
-        P[i * 3 + 1] = (1 - 2 * lm[i].y) * tanHalf * depth;
+        P[i * 3] = (2 * (lm[i].x - cropX) - 1) * tanHalf * aspect * depth;
+        P[i * 3 + 1] = (1 - 2 * (lm[i].y + cropY)) * tanHalf * depth;
         P[i * 3 + 2] = -depth;
       }
       geo.attributes.position.needsUpdate = true;

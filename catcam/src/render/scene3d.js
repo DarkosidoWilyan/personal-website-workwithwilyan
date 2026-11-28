@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { createCatHead, createCatLights } from './head3d.js';
 import { createOccluder } from './occluder.js';
+import { videoLeft, videoTop } from '../frame.js';
 import { OneEuro } from '../filters/oneEuro.js';
 
 const FOV = 63;                       // MediaPipe canonical camera, vertical degrees
@@ -88,6 +89,8 @@ export function update(state, now) {
   const s = Math.max(W / v.videoWidth, H / v.videoHeight);
   const vwPx = v.videoWidth * s, vhPx = v.videoHeight * s;
   const aspect = v.videoWidth / v.videoHeight;
+  const cropX = (videoLeft() - (W - vwPx) / 2) / vwPx;
+  const cropY = (videoTop() - (H - vhPx) / 2) / vhPx;
   const t = now / 1000;
 
   for (const f of faces) {
@@ -127,7 +130,7 @@ export function update(state, now) {
     p.pos.set((2 * u - 1) * tanHalf * aspect * d, (1 - 2 * vv) * tanHalf * d, -d);
     p.scale = (FACE_W_CM / 2) * state.headScale;
     p.landmarks = f.landmarks;
-    p.occ = { d, tanHalf, aspect, vw: v.videoWidth, vh: v.videoHeight };
+    p.occ = { d, tanHalf, aspect, vw: v.videoWidth, vh: v.videoHeight, cropX, cropY };
 
     const S = Math.max(16, 2 * REGION * w * state.headScale);
     p.region.s = S; p.region.x = (W - tx) - S / 2; p.region.y = ty - S / 2;
