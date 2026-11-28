@@ -1,0 +1,40 @@
+{
+  "canvas": [
+    1792,
+    1124
+  ],
+  "scale": 2,
+  "faceCenter": [
+    879.8,
+    600.3
+  ],
+  "eyeLeft": [
+    692.0,
+    526.8
+  ],
+  "eyeRight": [
+    1076.3,
+    552.0
+  ],
+  "noseTip": [
+    871.0,
+    722.0
+  ],
+  "pawLeft": [
+    143.0,
+    640.8
+  ],
+  "pawRight": [
+    1648.1,
+    728.2
+  ],
+  "headColor": "#fff9f9",
+  "earInnerColor": "#ffcdd1",
+  "layers": [
+    "head.png",
+    "paw-left.png",
+    "paw-right.png",
+    "eye-whites.png",
+    "pupils.png"
+  ]
+}

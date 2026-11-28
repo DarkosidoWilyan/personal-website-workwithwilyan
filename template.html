@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261128-flame">
   <script>document.documentElement.classList.add("js");</script>
-  <script type="module" src="script.js"></script>
+  <script type="module" src="script.js?v=20261128-flame"></script>
 </head>
 <body>
 
@@ -43,9 +43,11 @@
     <div class="screen" id="screen">
 
       <div class="wallpaper" aria-hidden="true">
-        <span class="planet planet--xl planet--ringed" style="--x:58%;--y:94%"></span>
-        <span class="planet planet--sm" style="--x:91%;--y:10%"></span>
-        <span class="planet planet--md planet--ringed" style="--x:72%;--y:30%"></span>
+        <span class="planet planet--xl planet--ringed" style="--x:78%;--y:20%"></span>
+        <span class="planet planet--md planet--ringed" style="--x:4%;--y:3%"></span>
+        <span class="planet planet--sm" style="--x:35%;--y:4%"></span>
+        <span class="planet planet--xs" style="--x:58%;--y:5%"></span>
+        <span class="planet planet--xs" style="--x:96%;--y:52%"></span>
         <svg class="sparkle" style="--x:20%;--y:12%;--s:34px"><use href="#sparkle"/></svg>
         <svg class="sparkle" style="--x:48%;--y:6%;--s:22px"><use href="#sparkle"/></svg>
         <svg class="sparkle" style="--x:96%;--y:46%;--s:28px"><use href="#sparkle"/></svg>
@@ -67,6 +69,7 @@
         <!-- @section:contact -->
         <a class="icon" href="#contact"><span class="ico ico--mail" aria-hidden="true"></span><span class="icon__label">Contact</span></a>
         <!-- /@section:contact -->
+        <a class="icon" href="#catcam"><img class="ico ico--cat" src="assets/coneco.svg" alt="" width="50" height="50"><span class="icon__label">Cat Cam</span></a>
       </nav>
 
       <main class="windows" id="windows">
@@ -216,6 +219,18 @@
       </section>
       <!-- /@section:contact -->
 
+      <!-- ========================================================== CAT CAM -->
+      <section class="win win--catcam" id="catcam" data-win data-title="Cat Cam" aria-labelledby="catcam-title">
+        <header class="win__bar win__bar--teal">
+          <span class="win__title" id="catcam-title">Cat Cam</span>
+          <a class="win__x" href="#hello" aria-label="Close">✕</a>
+        </header>
+        <div class="win__body win__body--catcam">
+          <iframe class="catcam__frame" data-src="catcam/index.html" title="Cat Cam webcam filter" allow="camera" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <footer class="win__status"><span>Camera runs locally in your browser</span><span>Meow.</span></footer>
+      </section>
+
       </main>
     </div>
 
@@ -239,6 +254,7 @@
             <!-- @section:contact -->
             <li><a class="start-menu__item" href="#contact"><span class="ico ico--mail ico--sm" aria-hidden="true"></span><span>Contact</span></a></li>
             <!-- /@section:contact -->
+            <li><a class="start-menu__item" href="#catcam"><img class="ico ico--cat ico--sm" src="assets/coneco.svg" alt="" width="50" height="50"><span>Cat Cam</span></a></li>
           </ul>
           <hr>
           <button class="start-menu__item" type="button" data-restart><span class="ico ico--power ico--sm" aria-hidden="true"></span><span>Restart…</span></button>
@@ -248,6 +264,33 @@
       <div class="tray"><time class="tray__clock" id="clock"></time></div>
     </div>
 
+  </div>
+
+  <div class="curse" id="curse" hidden role="dialog" aria-modal="true" aria-labelledby="curse-title">
+    <button class="curse__skip" id="curse-skip" type="button">Skip</button>
+    <div class="curse__stage">
+      <div class="curse__crack" aria-hidden="true">
+        <div class="curse__helmet">
+          <img src="assets/mascot.png" alt="" width="280" height="303">
+          <svg viewBox="0 0 280 303" aria-hidden="true">
+            <path d="M139 7 L132 52 L151 86 L128 122 L145 158"/>
+            <path d="M151 86 L190 70 L214 42"/>
+            <path d="M128 122 L82 108 L48 122"/>
+            <path d="M145 158 L177 198 L170 246"/>
+            <path d="M132 52 L95 34 L73 44"/>
+          </svg>
+        </div>
+        <p>helmet integrity: critical</p>
+      </div>
+      <div class="curse__angry">
+        <div class="curse__bear">
+          <img src="assets/wilyan-space-mascot-angry-fire.svg?v=flame-2" alt="Angry space bear with flaming eyes" width="350" height="366">
+        </div>
+        <p class="curse__line curse__line--mad" id="curse-title">YOU BROKE MY HELMET.</p>
+        <p class="curse__line">Fine. I curse you… to become a cat.</p>
+        <button class="curse__become" id="curse-become" type="button">Become the cat</button>
+      </div>
+    </div>
   </div>
 
 </body>

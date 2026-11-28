@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cat Cam</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 4.5 9.2 7.3Q12 6.6 14.8 7.3L19 4.5 19.6 10.2Q21 12 21 14.2 21 19.5 12 19.5 3 19.5 3 14.2 3 12 4.4 10.2Z' fill='%23e37958'/%3E%3Ccircle cx='8.8' cy='13.6' r='1.2' fill='%231b1612'/%3E%3Ccircle cx='15.2' cy='13.6' r='1.2' fill='%231b1612'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
+    "mediabunny": "https://cdn.jsdelivr.net/npm/mediabunny@1.64.0/dist/bundles/mediabunny.min.mjs"
+  }
+}
+</script>
+<style>
+  /* Look and feel follows the NotoArta site (DESIGN.md there): warm sand and ink, one clay accent,
+     Young Serif for the few display words, Instrument Sans for controls, pill shapes, soft motion.
+     Modules must not inline-style toolbar controls: these rules style every button, select,
+     input and label inside #toolbar. */
+  :root {
+    --sand: #fef9f4;
+    --paper: #fffdfb;
+    --beige: #f4efea;
+    --line: #e7e2dd;
+    --clay: #e37958;
+    --clay-deep: #b8583a;
+    --clay-ink: #7a3a25;
+    --clay-soft: #fbece4;
+    --clay-line: #f6d6cc;
+    --ink: #1b1612;
+    --ink-2: #77706b;
+    --ink-3: #b3aaa2;
+    --font-display: 'Young Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-body: 'Instrument Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --glass: rgba(255, 253, 251, .9);
+    --lift: 0 10px 24px -14px rgba(27, 22, 18, .55), 0 2px 6px -2px rgba(27, 22, 18, .25);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  body { background: radial-gradient(120% 90% at 50% 0%, #2c231d 0%, var(--ink) 65%); }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #out { border-radius: 20px; box-shadow: 0 40px 80px -30px rgba(184, 88, 58, .35), 0 0 0 1px rgba(254, 249, 244, .06); }
+  #ui { pointer-events: none; }
+
+  /* ---- toolbar: a menu panel down the left side (a scrolling row on top on phones) ---- */
+  :root { --side: 276px; }
+  #toolbar { position: absolute; top: 14px; left: 14px; width: calc(var(--side) - 14px); max-height: calc(100% - 28px); overflow-y: auto;
+             display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 14px; z-index: 2; pointer-events: auto;
+             border: 1px solid var(--clay-line); border-radius: 20px; background: rgba(254, 249, 244, .97);
+             -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+             box-shadow: 0 24px 60px -28px rgba(184, 88, 58, .55), var(--lift);
+             font-size: 14px; line-height: 1.2; scrollbar-width: thin; scrollbar-color: var(--clay-line) transparent; }
+  #toolbar > * { pointer-events: auto; flex: none; }
+  #toolbar button, #toolbar select, #toolbar input[type="text"], #toolbar input[type="color"], #toolbar .ctl {
+    width: 100%; min-height: 42px; margin: 0; padding: 0 14px; border: 1px solid var(--line); border-radius: 14px;
+    background: var(--paper); color: var(--ink); font: 500 14px/1.2 var(--font-body); text-align: left;
+    transition: transform 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  #toolbar button, #toolbar select { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  #toolbar button:hover:not(:disabled), #toolbar select:hover:not(:disabled), #toolbar input[type="text"]:hover, #toolbar input[type="color"]:hover {
+    background: #fff; border-color: var(--clay);
+  }
+  #toolbar button:active:not(:disabled) { transform: scale(.98); }
+  #toolbar :disabled { opacity: .5; cursor: not-allowed; }
+  #toolbar :focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+
+  /* on/off buttons (Paws) */
+  #toolbar button[aria-pressed="true"] { background: var(--clay-soft); border-color: var(--clay-line); color: var(--clay-ink); }
+  #toolbar button[aria-pressed="true"]:hover:not(:disabled) { background: #fff; border-color: var(--clay); }
+
+  /* selects: native arrow replaced with a chevron */
+  #toolbar select {
+    -webkit-appearance: none; appearance: none; padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2377706b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.75 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 15px center;
+  }
+  #toolbar select option { background: var(--paper); color: var(--ink); }
+
+  #toolbar input[type="text"] { cursor: text; }
+  #toolbar input[type="text"]::placeholder { color: var(--ink-3); }
+  #toolbar input[type="text"]:focus { outline: 3px solid var(--clay); outline-offset: 2px; border-color: var(--clay); background: #fff; }
+
+  #toolbar input[type="color"] { padding: 5px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  #toolbar input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  #toolbar input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 9px; }
+  #toolbar input[type="color"]::-moz-color-swatch { border: 0; border-radius: 9px; }
+
+  /* labelled controls (Head size): label, slider, value */
+  #toolbar .ctl { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
+  #toolbar .ctl input[type="range"] { flex: 1; min-width: 0; margin: 0; accent-color: var(--clay); cursor: pointer; }
+  #toolbar .ctl output { min-width: 3.1em; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+
+  /* status line (iPhone link) */
+  #toolbar span[role="status"] {
+    padding: 10px 12px; border-radius: 12px; background: var(--beige); color: var(--ink-2);
+    font: 400 13px/1.4 var(--font-body);
+  }
+
+  /* brand mark, top of the panel */
+  #toolbar .brand { display: flex; align-items: center; gap: 10px; padding: 2px 2px 10px; margin-bottom: 2px; border-bottom: 1px solid var(--line);
+                    font: 400 22px/1 var(--font-display); letter-spacing: -.01em; user-select: none; }
+  #toolbar .brand svg { width: 28px; height: 28px; flex: none; }
+
+  /* the two actions that matter sit at the bottom of the panel: Render video, then Record */
+  #toolbar #btn-render { order: 89; margin-top: 10px; text-align: center; }
+  #toolbar #btn-record { order: 90; min-height: 48px; padding: 0 20px; gap: 9px; display: inline-flex; align-items: center; justify-content: center;
+                         background: var(--clay); border-color: transparent; color: #fff; font-weight: 600; font-size: 15px;
+                         box-shadow: 0 12px 26px -12px rgba(184, 88, 58, .8); }
+  #toolbar #btn-record:hover:not(:disabled) { background: var(--clay-deep); border-color: transparent; }
+  #toolbar #btn-record::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #fff; flex: none; transition: border-radius 180ms var(--ease); }
+  #toolbar #btn-record[data-recording="true"] { background: var(--ink); }
+  #toolbar #btn-record[data-recording="true"]:hover:not(:disabled) { background: #3a302a; }
+  #toolbar #btn-record[data-recording="true"]::before { background: var(--clay); border-radius: 2px; animation: rec-pulse 1.4s ease-in-out infinite; }
+  @keyframes rec-pulse { 50% { opacity: .35; } }
+
+  /* ---- phones: a sideways-scrolling row on top instead of a side panel ---- */
+  @media (max-width: 720px) {
+    :root { --side: 0px; }
+    #toolbar { top: 10px; left: 10px; right: 10px; width: auto; max-height: none; flex-direction: row; align-items: center; overflow: auto hidden;
+               padding: 8px; border-radius: 999px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    #toolbar::-webkit-scrollbar { display: none; }
+    #toolbar button, #toolbar select, #toolbar input[type="text"], #toolbar input[type="color"], #toolbar .ctl { width: auto; border-radius: 999px; }
+    #toolbar input[type="text"] { width: 132px; }
+    #toolbar input[type="color"] { width: 44px; }
+    #toolbar .ctl input[type="range"] { flex: none; width: 112px; }
+    #toolbar span[role="status"] { max-width: 320px; border-radius: 14px; }
+    #toolbar .brand { padding: 0 8px 0 4px; margin: 0; border: 0; font-size: 18px; }
+    #toolbar .brand .name { display: none; }
+    #toolbar #btn-render { margin-top: 0; }
+    #toolbar #btn-record { min-height: 42px; }
+  }
+
+  /* ---- render-video progress card (offline.js) ---- */
+  .sheet { position: fixed; inset: 0; z-index: 5; display: none; align-items: flex-end; justify-content: center; padding: 0 16px 24px;
+           background: linear-gradient(to top, rgba(27, 22, 18, .5), rgba(27, 22, 18, 0)); font: 400 14px/1.4 var(--font-body); }
+  .sheet .card { width: min(440px, 100%); display: grid; gap: 14px; padding: 18px 20px; border-radius: 20px; border: 1px solid var(--clay-line);
+                 background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px -24px rgba(184, 88, 58, .45), 0 4px 12px -4px rgba(27, 22, 18, .3);
+                 animation: rise 360ms var(--ease) both; }
+  .sheet .card [role="status"] { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .sheet progress { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border: 0; border-radius: 999px; background: var(--beige); overflow: hidden; }
+  .sheet progress::-webkit-progress-bar { background: var(--beige); border-radius: 999px; }
+  .sheet progress::-webkit-progress-value { background: var(--clay); border-radius: 999px; transition: width 240ms var(--ease); }
+  .sheet progress::-moz-progress-bar { background: var(--clay); border-radius: 999px; }
+  .sheet button { justify-self: end; min-height: 40px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink);
+                  font: 600 14px/1 var(--font-body); cursor: pointer; transition: transform 180ms var(--ease), background-color 180ms var(--ease), color 180ms var(--ease); }
+  .sheet button:hover { background: var(--ink); color: var(--sand); }
+  .sheet button:active { transform: scale(.97); }
+  .sheet button:focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ---- loading and error ---- */
+  #loading { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+             color: var(--sand); text-align: center; transition: opacity 400ms var(--ease); }
+  #loading.done { opacity: 0; pointer-events: none; }
+  #loading svg { width: 72px; height: 72px; animation: peek 2.4s ease-in-out infinite; }
+  #loading p { margin: 0; font: 400 clamp(1.25rem, 1rem + 1.2vw, 1.75rem)/1.2 var(--font-display); letter-spacing: -.01em; }
+  #loading small { display: block; margin-top: 6px; font: 400 14px/1.4 var(--font-body); color: var(--ink-3); }
+  @keyframes peek { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+  #error { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px 12vw; z-index: 6;
+           background: rgba(27, 22, 18, .94); color: var(--sand); text-align: center; font: 400 clamp(1.15rem, 1rem + .8vw, 1.5rem)/1.4 var(--font-display);
+           text-wrap: balance; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #loading svg, #toolbar #btn-record[data-recording="true"]::before, .sheet .card { animation: none; }
+    #toolbar *, .sheet * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="out"></canvas>
+<canvas id="ui"></canvas>
+<div id="toolbar">
+  <div class="brand" aria-label="Cat Cam">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 9.2 7.3Q12 6.6 14.8 7.3L19 4.5 19.6 10.2Q21 12 21 14.2 21 19.5 12 19.5 3 19.5 3 14.2 3 12 4.4 10.2Z" fill="#e37958"/><circle cx="8.8" cy="13.6" r="1.2" fill="#1b1612"/><circle cx="15.2" cy="13.6" r="1.2" fill="#1b1612"/></svg>
+    <span class="name">Cat Cam</span>
+  </div>
+  <button id="btn-cat" type="button">Switch cat</button>
+</div>
+<div id="loading" role="status">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5 9.2 7.3Q12 6.6 14.8 7.3L19 4.5 19.6 10.2Q21 12 21 14.2 21 19.5 12 19.5 3 19.5 3 14.2 3 12 4.4 10.2Z" fill="#e37958"/><circle cx="8.8" cy="13.6" r="1.2" fill="#1b1612"/><circle cx="15.2" cy="13.6" r="1.2" fill="#1b1612"/></svg>
+  <div><p>Waking up the cats</p><small>Allow the camera when your browser asks</small></div>
+</div>
+<div id="error" role="alert"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
