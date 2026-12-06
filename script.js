@@ -23,6 +23,9 @@ const START_MENU = document.getElementById("start-menu");
 const WINS = Array.from(document.querySelectorAll("[data-win]"));
 const FOLDERS = Array.from(document.querySelectorAll("#menu-works .folder"));
 const BOOT_KEY = "wilyan-desktop-booted";
+const INTRO_PLAYER = document.getElementById("intro-player");
+const INTRO_VIDEO = document.getElementById("intro-video");
+const INTRO_CLOSE = document.getElementById("intro-close");
 const CURSE = document.getElementById("curse");
 const CURSE_BECOME = document.getElementById("curse-become");
 const CURSE_SKIP = document.getElementById("curse-skip");
@@ -281,6 +284,11 @@ function openFromHash() {
 function initLinks() {
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest("[data-intro-open]")) {
+      e.preventDefault();
+      openIntro();
+      return;
+    }
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
     const ownWin = link.closest("[data-win]");
@@ -332,7 +340,9 @@ function initKeyboard() {
 
     if (e.key === "Escape") {
       e.preventDefault();
-      if (CURSE && !CURSE.hidden) {
+      if (INTRO_PLAYER && !INTRO_PLAYER.hidden) {
+        closeIntro();
+      } else if (CURSE && !CURSE.hidden) {
         closeCurse();
       } else if (!START_MENU.hidden) {
         toggleStart(false);
@@ -607,6 +617,35 @@ function initDrift() {
   schedule(2500);
 }
 
+let introWasFullscreen = false;
+
+function openIntro() {
+  if (!INTRO_PLAYER || !INTRO_VIDEO) return;
+  INTRO_PLAYER.hidden = false;
+  INTRO_CLOSE?.focus({ preventScroll: true });
+  const fullscreenRequest = INTRO_PLAYER.requestFullscreen?.({ navigationUI: "hide" });
+  fullscreenRequest?.catch?.(() => {});
+  INTRO_VIDEO.play().catch(() => {});
+}
+
+function closeIntro() {
+  if (!INTRO_PLAYER || !INTRO_VIDEO) return;
+  INTRO_VIDEO.pause();
+  INTRO_PLAYER.hidden = true;
+  introWasFullscreen = false;
+  if (document.fullscreenElement === INTRO_PLAYER) document.exitFullscreen?.().catch?.(() => {});
+}
+
+function initIntro() {
+  if (!INTRO_PLAYER || !INTRO_VIDEO) return;
+  INTRO_CLOSE?.addEventListener("click", closeIntro);
+  INTRO_VIDEO.addEventListener("ended", closeIntro);
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement === INTRO_PLAYER) introWasFullscreen = true;
+    else if (introWasFullscreen && !INTRO_PLAYER.hidden) closeIntro();
+  });
+}
+
 function clearCurseTimers() {
   curseTimers.forEach(clearTimeout);
   curseTimers = [];
@@ -722,6 +761,7 @@ if (SCREEN && TASKS && START && START_MENU && WINS.length > 0) {
   initClock();
   initBuddy();
   initCurse();
+  initIntro();
   initKeyboard();
   initCopyEmail();
 
