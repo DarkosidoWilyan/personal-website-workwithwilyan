@@ -286,6 +286,7 @@ function initLinks() {
     if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (e.target.closest("[data-intro-open]")) {
       e.preventDefault();
+      if (!START_MENU.hidden) toggleStart(false);
       openIntro();
       return;
     }
