@@ -633,7 +633,9 @@ function closeIntro() {
   INTRO_VIDEO.pause();
   INTRO_PLAYER.hidden = true;
   introWasFullscreen = false;
-  if (document.fullscreenElement === INTRO_PLAYER) document.exitFullscreen?.().catch?.(() => {});
+  if (document.fullscreenElement && INTRO_PLAYER.contains(document.fullscreenElement)) {
+    document.exitFullscreen?.().catch?.(() => {});
+  }
 }
 
 function initIntro() {
@@ -641,8 +643,16 @@ function initIntro() {
   INTRO_CLOSE?.addEventListener("click", closeIntro);
   INTRO_VIDEO.addEventListener("ended", closeIntro);
   document.addEventListener("fullscreenchange", () => {
-    if (document.fullscreenElement === INTRO_PLAYER) introWasFullscreen = true;
-    else if (introWasFullscreen && !INTRO_PLAYER.hidden) closeIntro();
+    const active = document.fullscreenElement;
+    if (INTRO_PLAYER.hidden) {
+      if (active && INTRO_PLAYER.contains(active)) document.exitFullscreen?.().catch?.(() => {});
+      return;
+    }
+    if (active && INTRO_PLAYER.contains(active)) {
+      introWasFullscreen = true;
+    } else if (!active && introWasFullscreen) {
+      closeIntro();
+    }
   });
 }
 
