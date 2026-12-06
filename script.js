@@ -357,15 +357,6 @@ function initKeyboard() {
     }
 
     if (INTRO_PLAYER && !INTRO_PLAYER.hidden) {
-      if (e.key === "Tab") {
-        e.preventDefault();
-        const items = [INTRO_CLOSE, INTRO_VIDEO].filter(Boolean);
-        const current = items.indexOf(document.activeElement);
-        const direction = e.shiftKey ? -1 : 1;
-        const next = current === -1 ? (e.shiftKey ? items.length - 1 : 0) : (current + direction + items.length) % items.length;
-        items[next]?.focus({ preventScroll: true });
-        return;
-      }
       if (/^[1-9]$/.test(e.key) || SHORTCUTS[e.key.toLowerCase()]) {
         e.preventDefault();
         return;
