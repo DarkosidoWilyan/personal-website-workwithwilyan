@@ -16,6 +16,7 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const compact = window.matchMedia("(max-width: 719px)");
 
+const OS = document.getElementById("os");
 const SCREEN = document.getElementById("screen");
 const TASKS = document.getElementById("tasks");
 const START = document.getElementById("start");
@@ -355,6 +356,22 @@ function initKeyboard() {
       return;
     }
 
+    if (INTRO_PLAYER && !INTRO_PLAYER.hidden) {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const items = [INTRO_CLOSE, INTRO_VIDEO].filter(Boolean);
+        const current = items.indexOf(document.activeElement);
+        const direction = e.shiftKey ? -1 : 1;
+        const next = current === -1 ? (e.shiftKey ? items.length - 1 : 0) : (current + direction + items.length) % items.length;
+        items[next]?.focus({ preventScroll: true });
+        return;
+      }
+      if (/^[1-9]$/.test(e.key) || SHORTCUTS[e.key.toLowerCase()]) {
+        e.preventDefault();
+        return;
+      }
+    }
+
     if (e.key in NEXT && FOLDERS.includes(document.activeElement)) {
       e.preventDefault();
       const i = FOLDERS.indexOf(document.activeElement);
@@ -623,6 +640,7 @@ let introWasFullscreen = false;
 function openIntro() {
   if (!INTRO_PLAYER || !INTRO_VIDEO) return;
   INTRO_PLAYER.hidden = false;
+  if (OS) OS.inert = true;
   INTRO_CLOSE?.focus({ preventScroll: true });
   const fullscreenRequest = INTRO_PLAYER.requestFullscreen?.({ navigationUI: "hide" });
   fullscreenRequest?.catch?.(() => {});
@@ -633,6 +651,7 @@ function closeIntro() {
   if (!INTRO_PLAYER || !INTRO_VIDEO) return;
   INTRO_VIDEO.pause();
   INTRO_PLAYER.hidden = true;
+  if (OS) OS.inert = false;
   introWasFullscreen = false;
   if (document.fullscreenElement && INTRO_PLAYER.contains(document.fullscreenElement)) {
     document.exitFullscreen?.().catch?.(() => {});
