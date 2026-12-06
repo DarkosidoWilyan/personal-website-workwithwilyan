@@ -74,6 +74,7 @@
         <a class="icon" href="#contact"><span class="ico ico--mail" aria-hidden="true"></span><span class="icon__label">Contact</span></a>
         
         <a class="icon" href="#catcam"><img class="ico ico--cat" src="assets/coneco.svg" alt="" width="50" height="50"><span class="icon__label">Cat Cam</span></a>
+        <button class="icon" type="button" data-intro-open><span class="ico ico--video" aria-hidden="true"></span><span class="icon__label">akward-intro.mp4</span></button>
       </nav>
 
       <main class="windows" id="windows">
@@ -748,6 +749,7 @@
             <li><a class="start-menu__item" href="#contact"><span class="ico ico--mail ico--sm" aria-hidden="true"></span><span>Contact</span></a></li>
             
             <li><a class="start-menu__item" href="#catcam"><img class="ico ico--cat ico--sm" src="assets/coneco.svg" alt="" width="50" height="50"><span>Cat Cam</span></a></li>
+            <li><button class="start-menu__item" type="button" data-intro-open><span class="ico ico--video ico--sm" aria-hidden="true"></span><span>akward-intro.mp4</span></button></li>
           </ul>
           <hr>
           <button class="start-menu__item" type="button" data-restart><span class="ico ico--power ico--sm" aria-hidden="true"></span><span>Restart…</span></button>
@@ -757,6 +759,14 @@
       <div class="tray"><time class="tray__clock" id="clock"></time></div>
     </div>
 
+  </div>
+
+  <div class="intro-player" id="intro-player" hidden role="dialog" aria-modal="true" aria-labelledby="intro-player-title">
+    <div class="intro-player__bar">
+      <span id="intro-player-title">akward-intro.mp4</span>
+      <button class="intro-player__close" id="intro-close" type="button">Close ✕</button>
+    </div>
+    <video id="intro-video" src="assets/akward-intro.mp4" poster="assets/akward-intro-poster.jpg" controls playsinline preload="none" tabindex="0"></video>
   </div>
 
   <div class="curse" id="curse" hidden role="dialog" aria-modal="true" aria-labelledby="curse-title">
