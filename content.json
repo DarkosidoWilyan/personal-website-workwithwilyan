@@ -206,8 +206,21 @@
   ],
   "currentQuest": {
     "title": "NotoArta · money tracker for couples",
+    "announcement": "NotoArta · money tracker for couples · Android available, iOS waiting",
     "link": "https://notoarta.com",
-    "note": "Built for couples who want to plan money together. NotoArta gives couples one shared space to track household income, spending and personal wallets, without bank account access."
+    "note": "Built for couples who want to plan money together. NotoArta gives couples one shared space to track household income, spending and personal wallets, without bank account access.",
+    "platforms": [
+      {
+        "name": "Android",
+        "status": "Available",
+        "state": "available"
+      },
+      {
+        "name": "iOS",
+        "status": "Waiting",
+        "state": "waiting"
+      }
+    ]
   },
   "languages": [
     {

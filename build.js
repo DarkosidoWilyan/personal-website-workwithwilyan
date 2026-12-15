@@ -191,8 +191,26 @@ function validate(content) {
       if (!isNonEmptyString(c.note) && !isNonEmptyString(c.description)) {
         err("currentQuest.note", "missing (required non-empty string)");
       }
+      optString("currentQuest.announcement", c.announcement);
       if (c.available !== undefined && c.available !== null && typeof c.available !== "boolean") {
         err("currentQuest.available", `must be true or false, got ${JSON.stringify(c.available)}`);
+      }
+      if (c.platforms !== undefined && c.platforms !== null) {
+        if (!Array.isArray(c.platforms)) {
+          err("currentQuest.platforms", `expected an array, got ${JSON.stringify(c.platforms)}`);
+        } else {
+          c.platforms.forEach((platform, i) => {
+            if (typeof platform !== "object" || platform === null || Array.isArray(platform)) {
+              err(`currentQuest.platforms[${i}]`, "expected an object");
+              return;
+            }
+            if (!isNonEmptyString(platform.name)) err(`currentQuest.platforms[${i}].name`, "missing (required non-empty string)");
+            if (!isNonEmptyString(platform.status)) err(`currentQuest.platforms[${i}].status`, "missing (required non-empty string)");
+            if (platform.state !== undefined && !["available", "waiting"].includes(platform.state)) {
+              err(`currentQuest.platforms[${i}].state`, `expected "available" or "waiting", got ${JSON.stringify(platform.state)}`);
+            }
+          });
+        }
       }
     }
   }
@@ -362,6 +380,24 @@ function renderMapNode(m) {
   ].join("\n");
 }
 
+function renderCurrentPlatforms(platforms) {
+  if (!Array.isArray(platforms) || platforms.length === 0) return "";
+  const items = platforms.map((platform) => {
+    const state = platform.state === "available" ? "available" : "waiting";
+    return [
+      `          <li class="platform platform--${state}">`,
+      `            <span class="platform__name">${esc(platform.name)}</span>`,
+      `            <span class="platform__status">${esc(platform.status)}</span>`,
+      `          </li>`,
+    ].join("\n");
+  }).join("\n");
+  return [
+    `        <ul class="platforms" aria-label="Platform availability">`,
+    items,
+    `        </ul>`,
+  ].join("\n");
+}
+
 function renderCurrentQuest(c, player) {
   // Availability flag lives on player; currentQuest.available is the fallback.
   const available =
@@ -381,13 +417,14 @@ function renderCurrentQuest(c, player) {
     status = `        <p class="${stateClass}"><span class="status__dot" aria-hidden="true"></span>${stateText}${note}</p>\n`;
   }
   const body = isNonEmptyString(c.note) ? c.note : c.description;
+  const platforms = `\n${renderCurrentPlatforms(c.platforms)}`;
   const href = isNonEmptyString(c.link) ? escAttrUrl(c.link, "currentQuest.link") : null;
   const visit = href
     ? `\n        <p class="current__link"><a class="btn" href="${href}" target="_blank" rel="noopener">Visit ${esc(c.link.replace(/^https?:\/\//, "").replace(/\/$/, ""))} ↗</a></p>`
     : "";
   return [
     `${status}        <p class="current"><span class="current__label">Now building:</span> <span class="current__title">${esc(c.title)}</span></p>`,
-    `        <p class="current__desc">${esc(body)}</p>${visit}`,
+    `        <p class="current__desc">${esc(body)}</p>${platforms}${visit}`,
   ].join("\n");
 }
 
@@ -458,8 +495,10 @@ function build(template, content) {
   // 0. "Now building" bar links to the current project when it has a safe link.
   const cq = content.currentQuest || {};
   const cqHref = isNonEmptyString(cq.link) ? escAttrUrl(cq.link, "currentQuest.link") : null;
+  const cqText = isNonEmptyString(cq.announcement) ? cq.announcement : cq.title;
   html = html
     .replace(/{{@announceAttrs}}/g, cqHref ? `href="${cqHref}" target="_blank" rel="noopener"` : `href="#about"`)
+    .replace(/{{@announceText}}/g, esc(cqText || ""))
     .replace(/{{@announceArrow}}/g, cqHref ? "↗" : "▸");
 
   // 1. Optional regions: kept only when the value is a non-empty string.

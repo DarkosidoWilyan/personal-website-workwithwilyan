@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261207-mobile">
+  <link rel="stylesheet" href="style.css?v=20261216-notoarta">
   <script>document.documentElement.classList.add("js");</script>
   <script type="module" src="script.js?v=20261128-flame"></script>
   <script>
@@ -109,7 +109,7 @@
           <!-- @section:currentQuest -->
           <a class="announce" {{@announceAttrs}}>
             <span class="announce__label">Now building:</span>
-            <span class="announce__value"><span class="announce__track"><span>{{currentQuest.title}}</span><span aria-hidden="true">{{currentQuest.title}}</span></span></span>
+            <span class="announce__value"><span class="announce__track"><span>{{@announceText}}</span><span aria-hidden="true">{{@announceText}}</span></span></span>
             <span class="announce__arrow" aria-hidden="true">{{@announceArrow}}</span>
           </a>
           <!-- /@section:currentQuest -->

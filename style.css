@@ -1291,6 +1291,59 @@ a.win__x:active,
   font-size: var(--fs-sm);
 }
 
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.platform::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.platform--available {
+  background: var(--sage);
+}
+
+.platform--available::before {
+  background: var(--teal);
+}
+
+.platform--waiting {
+  background: var(--sand);
+}
+
+.platform--waiting::before {
+  background: var(--orange);
+}
+
+.platform__name {
+  font-weight: 700;
+}
+
+.platform__status {
+  color: var(--ink-soft);
+}
+
 .current__link {
   margin-top: var(--sp-3);
 }
