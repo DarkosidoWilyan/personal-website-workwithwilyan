@@ -1336,10 +1336,7 @@ a.win__x:active,
   background: var(--orange);
 }
 
-.platform__content {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.platform__link {
   color: inherit;
   text-decoration: none;
 }

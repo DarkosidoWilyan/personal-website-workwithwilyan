@@ -395,10 +395,10 @@ function renderCurrentPlatforms(platforms) {
       external,
     ].join("");
     const inner = href
-      ? `<a class="platform__content platform__link" href="${href}" target="_blank" rel="noopener">${content}</a>`
-      : `<span class="platform__content">${content}</span>`;
+      ? `<a class="platform platform--${state} platform__link" href="${href}" target="_blank" rel="noopener">${content}</a>`
+      : `<span class="platform platform--${state}">${content}</span>`;
     return [
-      `          <li class="platform platform--${state}">`,
+      `          <li>`,
       `            ${inner}`,
       `          </li>`,
     ].join("\n");
