@@ -206,6 +206,7 @@ function validate(content) {
             }
             if (!isNonEmptyString(platform.name)) err(`currentQuest.platforms[${i}].name`, "missing (required non-empty string)");
             if (!isNonEmptyString(platform.status)) err(`currentQuest.platforms[${i}].status`, "missing (required non-empty string)");
+            optString(`currentQuest.platforms[${i}].link`, platform.link);
             if (platform.state !== undefined && !["available", "waiting"].includes(platform.state)) {
               err(`currentQuest.platforms[${i}].state`, `expected "available" or "waiting", got ${JSON.stringify(platform.state)}`);
             }
@@ -382,12 +383,23 @@ function renderMapNode(m) {
 
 function renderCurrentPlatforms(platforms) {
   if (!Array.isArray(platforms) || platforms.length === 0) return "";
-  const items = platforms.map((platform) => {
+  const items = platforms.map((platform, index) => {
     const state = platform.state === "available" ? "available" : "waiting";
+    const href = isNonEmptyString(platform.link)
+      ? escAttrUrl(platform.link, `currentQuest.platforms[${index}].link`)
+      : null;
+    const external = href ? `<span class="platform__external" aria-hidden="true">↗</span>` : "";
+    const content = [
+      `<span class="platform__name">${esc(platform.name)}</span>`,
+      `<span class="platform__status">${esc(platform.status)}</span>`,
+      external,
+    ].join("");
+    const inner = href
+      ? `<a class="platform__content platform__link" href="${href}" target="_blank" rel="noopener">${content}</a>`
+      : `<span class="platform__content">${content}</span>`;
     return [
       `          <li class="platform platform--${state}">`,
-      `            <span class="platform__name">${esc(platform.name)}</span>`,
-      `            <span class="platform__status">${esc(platform.status)}</span>`,
+      `            ${inner}`,
       `          </li>`,
     ].join("\n");
   }).join("\n");

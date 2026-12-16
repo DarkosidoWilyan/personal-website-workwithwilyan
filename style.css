@@ -1336,6 +1336,19 @@ a.win__x:active,
   background: var(--orange);
 }
 
+.platform__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.platform__link:hover,
+.platform__link:focus-visible {
+  text-decoration: underline;
+}
+
 .platform__name {
   font-weight: 700;
 }
