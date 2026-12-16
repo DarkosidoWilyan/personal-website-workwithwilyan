@@ -498,7 +498,7 @@ function build(template, content) {
   const cqText = isNonEmptyString(cq.announcement) ? cq.announcement : cq.title;
   html = html
     .replace(/{{@announceAttrs}}/g, cqHref ? `href="${cqHref}" target="_blank" rel="noopener"` : `href="#about"`)
-    .replace(/{{@announceText}}/g, esc(cqText || ""))
+    .replace(/{{@announceText}}/g, () => esc(cqText || ""))
     .replace(/{{@announceArrow}}/g, cqHref ? "↗" : "▸");
 
   // 1. Optional regions: kept only when the value is a non-empty string.
