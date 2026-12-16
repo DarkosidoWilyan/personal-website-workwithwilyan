@@ -191,7 +191,6 @@ function validate(content) {
       if (!isNonEmptyString(c.note) && !isNonEmptyString(c.description)) {
         err("currentQuest.note", "missing (required non-empty string)");
       }
-      optString("currentQuest.announcement", c.announcement);
       if (c.available !== undefined && c.available !== null && typeof c.available !== "boolean") {
         err("currentQuest.available", `must be true or false, got ${JSON.stringify(c.available)}`);
       }
@@ -207,6 +206,11 @@ function validate(content) {
             if (!isNonEmptyString(platform.name)) err(`currentQuest.platforms[${i}].name`, "missing (required non-empty string)");
             if (!isNonEmptyString(platform.status)) err(`currentQuest.platforms[${i}].status`, "missing (required non-empty string)");
             optString(`currentQuest.platforms[${i}].link`, platform.link);
+            optString(`currentQuest.platforms[${i}].action`, platform.action);
+            optString(`currentQuest.platforms[${i}].store`, platform.store);
+            if (platform.icon !== undefined && !["play", "apple"].includes(platform.icon)) {
+              err(`currentQuest.platforms[${i}].icon`, `expected "play" or "apple", got ${JSON.stringify(platform.icon)}`);
+            }
             if (platform.state !== undefined && !["available", "waiting"].includes(platform.state)) {
               err(`currentQuest.platforms[${i}].state`, `expected "available" or "waiting", got ${JSON.stringify(platform.state)}`);
             }
@@ -381,6 +385,11 @@ function renderMapNode(m) {
   ].join("\n");
 }
 
+const PLATFORM_ICONS = {
+  play: `<svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.7 2.4v19.2l8.3-9.6z"/><path fill="#00f076" d="M4.7 2.4l11.9 6.9-3.6 2.7z"/><path fill="#ffce00" d="M16.6 9.3l4 2.3c.6.35.6 1.22 0 1.57l-4 2.3-3.6-2.7z"/><path fill="#ff3a44" d="M4.7 21.6l11.9-6.9-3.6-2.7z"/></svg>`,
+  apple: `<svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702z"/></svg>`,
+};
+
 function renderCurrentPlatforms(platforms) {
   if (!Array.isArray(platforms) || platforms.length === 0) return "";
   const items = platforms.map((platform, index) => {
@@ -388,11 +397,12 @@ function renderCurrentPlatforms(platforms) {
     const href = isNonEmptyString(platform.link)
       ? escAttrUrl(platform.link, `currentQuest.platforms[${index}].link`)
       : null;
-    const external = href ? `<span class="platform__external" aria-hidden="true">↗</span>` : "";
+    const action = isNonEmptyString(platform.action) ? platform.action : platform.status;
+    const store = isNonEmptyString(platform.store) ? platform.store : platform.name;
+    const icon = PLATFORM_ICONS[platform.icon] || "";
     const content = [
-      `<span class="platform__name">${esc(platform.name)}</span>`,
-      `<span class="platform__status">${esc(platform.status)}</span>`,
-      external,
+      icon,
+      `<span class="platform__text"><span class="platform__action">${esc(action)}</span><span class="platform__store">${esc(store)}</span></span>`,
     ].join("");
     const inner = href
       ? `<a class="platform platform--${state} platform__link" href="${href}" target="_blank" rel="noopener">${content}</a>`
@@ -504,14 +514,13 @@ function build(template, content) {
 
   let html = template;
 
-  // 0. "Now building" bar links to the current project when it has a safe link.
+  // 0. "Now building" card links to the current project when it has a safe link.
   const cq = content.currentQuest || {};
   const cqHref = isNonEmptyString(cq.link) ? escAttrUrl(cq.link, "currentQuest.link") : null;
-  const cqText = isNonEmptyString(cq.announcement) ? cq.announcement : cq.title;
   html = html
-    .replace(/{{@announceAttrs}}/g, cqHref ? `href="${cqHref}" target="_blank" rel="noopener"` : `href="#about"`)
-    .replace(/{{@announceText}}/g, () => esc(cqText || ""))
-    .replace(/{{@announceArrow}}/g, cqHref ? "↗" : "▸");
+    .replace(/{{@buildLinkAttrs}}/g, cqHref ? `href="${cqHref}" target="_blank" rel="noopener"` : `href="#about"`)
+    .replace(/{{@buildArrow}}/g, cqHref ? "↗" : "▸")
+    .replace(/<!--\s*@slot:helloPlatforms\s*-->/g, () => renderCurrentPlatforms(cq.platforms));
 
   // 1. Optional regions: kept only when the value is a non-empty string.
   html = html.replace(

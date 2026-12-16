@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261216-platforms">
+  <link rel="stylesheet" href="style.css?v=20261216-buildcard-fit">
   <script>document.documentElement.classList.add("js");</script>
   <script type="module" src="script.js?v=20261128-flame"></script>
   <script>
@@ -107,11 +107,23 @@
             
           </p>
           
-          <a class="announce" href="https://notoarta.com" target="_blank" rel="noopener">
-            <span class="announce__label">Now building:</span>
-            <span class="announce__value"><span class="announce__track"><span>NotoArta · money tracker for couples · Android available, iOS waiting</span><span aria-hidden="true">NotoArta · money tracker for couples · Android available, iOS waiting</span></span></span>
-            <span class="announce__arrow" aria-hidden="true">↗</span>
-          </a>
+          <div class="build-card">
+            <div class="build-card__top">
+              <span class="build-card__label">Now building</span>
+              <a class="build-card__title" href="https://notoarta.com" target="_blank" rel="noopener">
+                <span>NotoArta · money tracker for couples</span>
+                <span class="build-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+                    <ul class="platforms" aria-label="Platform availability">
+          <li>
+            <a class="platform platform--available platform__link" href="https://play.google.com/store/apps/details?id=com.notoarta.app&amp;referrer=utm_source%3Dgoogle.com%26utm_medium%3Dreferral" target="_blank" rel="noopener"><svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.7 2.4v19.2l8.3-9.6z"/><path fill="#00f076" d="M4.7 2.4l11.9 6.9-3.6 2.7z"/><path fill="#ffce00" d="M16.6 9.3l4 2.3c.6.35.6 1.22 0 1.57l-4 2.3-3.6-2.7z"/><path fill="#ff3a44" d="M4.7 21.6l11.9-6.9-3.6-2.7z"/></svg><span class="platform__text"><span class="platform__action">Get it on</span><span class="platform__store">Google Play</span></span></a>
+          </li>
+          <li>
+            <span class="platform platform--waiting"><svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702z"/></svg><span class="platform__text"><span class="platform__action">Waiting on</span><span class="platform__store">App Store</span></span></span>
+          </li>
+        </ul>
+          </div>
           
         </div>
         <footer class="win__status"><span>&copy; 2026 Mohammad Wildan Yanuar</span><span>Hand-written HTML &amp; CSS</span></footer>
@@ -540,10 +552,10 @@
         <p class="current__desc">Built for couples who want to plan money together. NotoArta gives couples one shared space to track household income, spending and personal wallets, without bank account access.</p>
         <ul class="platforms" aria-label="Platform availability">
           <li>
-            <a class="platform platform--available platform__link" href="https://play.google.com/store/apps/details?id=com.notoarta.app&amp;referrer=utm_source%3Dgoogle.com%26utm_medium%3Dreferral" target="_blank" rel="noopener"><span class="platform__name">Android</span><span class="platform__status">Available</span><span class="platform__external" aria-hidden="true">↗</span></a>
+            <a class="platform platform--available platform__link" href="https://play.google.com/store/apps/details?id=com.notoarta.app&amp;referrer=utm_source%3Dgoogle.com%26utm_medium%3Dreferral" target="_blank" rel="noopener"><svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.7 2.4v19.2l8.3-9.6z"/><path fill="#00f076" d="M4.7 2.4l11.9 6.9-3.6 2.7z"/><path fill="#ffce00" d="M16.6 9.3l4 2.3c.6.35.6 1.22 0 1.57l-4 2.3-3.6-2.7z"/><path fill="#ff3a44" d="M4.7 21.6l11.9-6.9-3.6-2.7z"/></svg><span class="platform__text"><span class="platform__action">Get it on</span><span class="platform__store">Google Play</span></span></a>
           </li>
           <li>
-            <span class="platform platform--waiting"><span class="platform__name">iOS</span><span class="platform__status">Waiting</span></span>
+            <span class="platform platform--waiting"><svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702z"/></svg><span class="platform__text"><span class="platform__action">Waiting on</span><span class="platform__store">App Store</span></span></span>
           </li>
         </ul>
         <p class="current__link"><a class="btn" href="https://notoarta.com" target="_blank" rel="noopener">Visit notoarta.com ↗</a></p>
