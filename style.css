@@ -2048,7 +2048,9 @@ a.win__x:active,
   }
 
   .announce__value {
-    text-overflow: ellipsis;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
   }
 
   .announce__track {
