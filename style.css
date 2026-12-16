@@ -490,10 +490,6 @@ a.win__x:active,
   margin-top: var(--sp-4);
 }
 
-.win--hello .announce {
-  margin-top: var(--sp-4);
-}
-
 /* ------------------------------------------------------------------- buddy */
 
 .buddy {
@@ -924,23 +920,26 @@ a.win__x:active,
   line-height: 1.4;
 }
 
-/* ------------------------------------------------------------ announcement */
+/* ------------------------------------------------------------ build card */
 
-.announce {
-  display: flex;
-  align-items: stretch;
-  min-width: 0;
+.build-card {
+  margin-top: var(--sp-4);
   border: var(--line);
   background: var(--white);
   box-shadow: var(--shadow-sm);
-  color: var(--ink);
-  text-decoration: none;
 }
 
-.announce__label {
+.build-card__top {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border-bottom: var(--line);
+}
+
+.build-card__label {
   display: flex;
   align-items: center;
-  padding: 6px var(--sp-3);
+  padding: 7px var(--sp-3);
   border-right: var(--line);
   background: var(--butter);
   font-family: var(--font-ui);
@@ -948,47 +947,39 @@ a.win__x:active,
   white-space: nowrap;
 }
 
-.announce__value {
+.build-card__title {
+  display: flex;
   flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
   min-width: 0;
-  overflow: hidden;
-  padding: 6px var(--sp-3);
+  padding: 7px var(--sp-3);
+  color: var(--ink);
   font-size: var(--fs-sm);
   font-weight: 700;
-  white-space: nowrap;
+  text-decoration: none;
 }
 
-.announce__track {
-  display: inline-flex;
-  animation: marquee 14s linear infinite;
+.build-card__title:hover,
+.build-card__title:focus-visible {
+  background: var(--paper-2);
 }
 
-.announce__track > span {
-  padding-right: 4em;
+.build-card__arrow {
+  flex: none;
 }
 
-.announce:hover .announce__track,
-.announce:focus-visible .announce__track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.announce__arrow {
+.build-card .platforms {
   display: grid;
-  place-items: center;
-  width: 32px;
-  border-left: var(--line);
-  background: var(--win);
-  box-shadow: var(--bevel);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 10px var(--sp-3) var(--sp-3);
 }
 
-.announce:hover .announce__value {
-  background: var(--teal);
+.build-card .platform {
+  width: 100%;
+  justify-content: center;
 }
 
 /* ------------------------------------------------------- document windows */
@@ -1289,6 +1280,69 @@ a.win__x:active,
   margin-top: var(--sp-2);
   color: var(--ink-soft);
   font-size: var(--fs-sm);
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--sp-4);
+}
+
+.platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 142px;
+  padding: 7px 11px;
+  border: var(--line);
+  border-radius: 8px;
+  background: #101318;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.05;
+}
+
+.platform--waiting .platform__action {
+  color: #aeb8c8;
+}
+
+.platform__link {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.platform__link:hover,
+.platform__link:focus-visible {
+  background: #000000;
+}
+
+.platform__icon {
+  width: 23px;
+  height: 23px;
+  flex: none;
+}
+
+.platform__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.platform__action {
+  font-family: var(--font-ui);
+  font-size: 7px;
+  letter-spacing: 0.05em;
+  color: #d9e2ef;
+  text-transform: uppercase;
+}
+
+.platform__store {
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .current__link {
@@ -1982,6 +2036,17 @@ a.win__x:active,
   }
 }
 
+@media (max-width: 719px) {
+  .build-card__top {
+    flex-direction: column;
+  }
+
+  .build-card__label {
+    border-right: 0;
+    border-bottom: var(--line);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1994,15 +2059,4 @@ a.win__x:active,
     transition: none !important;
   }
 
-  .announce__value {
-    text-overflow: ellipsis;
-  }
-
-  .announce__track {
-    display: inline;
-  }
-
-  .announce__track > span[aria-hidden] {
-    display: none;
-  }
 }
