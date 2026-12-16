@@ -2048,7 +2048,14 @@ a.win__x:active,
   }
 
   .announce {
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+  }
+
+  .announce__label {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: var(--line);
   }
 
   .announce__value {
