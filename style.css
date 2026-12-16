@@ -2047,6 +2047,10 @@ a.win__x:active,
     transition: none !important;
   }
 
+  .announce {
+    align-items: center;
+  }
+
   .announce__value {
     overflow: visible;
     text-overflow: clip;
