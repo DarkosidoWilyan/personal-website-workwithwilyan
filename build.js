@@ -39,6 +39,12 @@ const SAFE_SCHEMES = new Set(["http", "https", "mailto", "tel"]);
 /** Returns an escaped href, or null (with a warning) for unsafe schemes. */
 function escAttrUrl(value, field) {
   const raw = String(value).trim();
+  // Browsers strip tabs/newlines anywhere and leading C0 controls before
+  // parsing, so "java\tscript:" would otherwise slip past the scheme check.
+  if (/[\u0000-\u001f\u007f]/.test(raw)) {
+    warn(`${field}: dropped URL containing control characters (${JSON.stringify(raw)})`);
+    return null;
+  }
   const schemeMatch = raw.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
   if (schemeMatch) {
     const scheme = schemeMatch[1].toLowerCase();
