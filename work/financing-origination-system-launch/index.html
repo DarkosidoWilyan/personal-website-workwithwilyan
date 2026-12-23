@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Launching a Financing Origination System — Mohammad Wildan Yanuar</title>
+  <meta name="description" content="How Mohammad Wildan Yanuar helped get ALAMI&#39;s Financing Origination System into use: stakeholder demo, prioritized fixes and manual application entry.">
+  <link rel="canonical" href="https://www.workwithwilyan.com/work/financing-origination-system-launch">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mohammad Wildan Yanuar">
+  <meta property="og:title" content="Launching a Financing Origination System — Mohammad Wildan Yanuar">
+  <meta property="og:description" content="How Mohammad Wildan Yanuar helped get ALAMI&#39;s Financing Origination System into use: stakeholder demo, prioritized fixes and manual application entry.">
+  <meta property="og:url" content="https://www.workwithwilyan.com/work/financing-origination-system-launch">
+  <meta name="theme-color" content="#2f80ed">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="/style.css?v=20261216-buildcard-fit">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="/script.js?v=20261223-work-pages"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-home-title="Mohammad Wildan Yanuar — Product Manager" data-page-window="work-fos-launch">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="sparkle" viewBox="0 0 40 40">
+      <path d="M20 1 C21.6 14 26 18.4 39 20 C26 21.6 21.6 26 20 39 C18.4 26 14 21.6 1 20 C14 18.4 18.4 14 20 1 Z" fill="#fff" stroke="#2f80ed" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="win win--boot">
+      <header class="win__bar win__bar--warm">
+        <span class="win__title">It's loading, hang tight!</span>
+        <span class="win__x">✕</span>
+      </header>
+      <div class="win__body">
+        <img class="boot__bear" src="/assets/mascot.png" alt="" width="96" height="104">
+        <p class="boot__line">Opening 7 works…</p>
+        <div class="progress"><span></span></div>
+        <p class="boot__skip">Click or press any key to skip</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="os" id="os">
+
+    <div class="screen" id="screen">
+
+      <div class="wallpaper" aria-hidden="true">
+        <span class="planet planet--xl planet--ringed" style="--x:78%;--y:20%"></span>
+        <span class="planet planet--md planet--ringed" style="--x:4%;--y:3%"></span>
+        <span class="planet planet--sm" style="--x:35%;--y:4%"></span>
+        <span class="planet planet--xs" style="--x:58%;--y:5%"></span>
+        <span class="planet planet--xs" style="--x:96%;--y:52%"></span>
+        <svg class="sparkle" style="--x:20%;--y:12%;--s:34px"><use href="#sparkle"/></svg>
+        <svg class="sparkle" style="--x:48%;--y:6%;--s:22px"><use href="#sparkle"/></svg>
+        <svg class="sparkle" style="--x:96%;--y:46%;--s:28px"><use href="#sparkle"/></svg>
+        <svg class="sparkle" style="--x:34%;--y:70%;--s:18px"><use href="#sparkle"/></svg>
+        <svg class="sparkle" style="--x:78%;--y:62%;--s:24px"><use href="#sparkle"/></svg>
+      </div>
+
+      <div class="buddy" id="buddy">
+        <p class="buddy__say" id="buddy-say" role="status" aria-live="polite" hidden></p>
+        <button class="buddy__bear" id="buddy-bear" type="button" aria-label="Space bear: tap for a tip, or drag and throw it"><img src="/assets/mascot.png" alt="" draggable="false" width="140" height="152"><span class="buddy__lid buddy__lid--l"></span><span class="buddy__lid buddy__lid--r"></span></button>
+      </div>
+
+      <nav class="icons" aria-label="Desktop">
+        <a class="icon" href="#hello"><span class="ico ico--pc" aria-hidden="true"></span><span class="icon__label">Hello World!</span></a>
+        
+        <a class="icon" href="#works"><span class="ico ico--folder" aria-hidden="true"></span><span class="icon__label">My Works</span></a>
+        
+        <a class="icon" href="/#about" data-view="about"><span class="ico ico--doc" aria-hidden="true"></span><span class="icon__label">About me</span></a>
+        
+        <a class="icon" href="#contact"><span class="ico ico--mail" aria-hidden="true"></span><span class="icon__label">Contact</span></a>
+        
+        <a class="icon" href="#catcam"><img class="ico ico--cat" src="/assets/coneco.svg" alt="" width="50" height="50"><span class="icon__label">Cat Cam</span></a>
+        <button class="icon" type="button" data-intro-open><img class="ico ico--intro" src="/assets/akward-intro-icon.png" alt="" width="50" height="50"><span class="icon__label">akward-intro.mp4</span></button>
+      </nav>
+
+      <main class="windows" id="windows">
+
+      <!-- ============================================================ HELLO -->
+      <section class="win win--hello" id="hello" data-win data-title="Hello World!" aria-labelledby="hello-title">
+        <header class="win__bar">
+          <span class="win__title" id="hello-title">Hello World!</span>
+          <a class="win__x" href="#works" aria-label="Close">✕</a>
+        </header>
+        <div class="win__body">
+          <div class="panel panel--hello">
+            <span class="planet planet--sm planet--ringed" aria-hidden="true" style="--x:80%;--y:20%"></span>
+            <span class="planet planet--xs" aria-hidden="true" style="--x:93%;--y:46%"></span>
+            <svg class="sparkle" aria-hidden="true" style="--x:62%;--y:14%;--s:18px"><use href="#sparkle"/></svg>
+            <p class="panel__eyebrow">Hi, I'm</p>
+            <p class="hello__name">Mohammad Wildan Yanuar</p>
+            <p class="hello__class">Product Manager</p>
+          </div>
+          
+          <p class="hello__tagline">I move teams onto new systems without stopping the work that runs on them. Started as a backend developer, moved to deciding what gets built.</p>
+          
+          <p class="hello__links">
+            
+            <a class="btn" href="#works" data-autofocus>My Works</a>
+            
+            <a class="btn" href="/#about" data-view="about">About me</a>
+            
+            <a class="btn" href="#contact">Contact</a>
+            
+          </p>
+          
+          <div class="build-card">
+            <div class="build-card__top">
+              <span class="build-card__label">Now building</span>
+              <a class="build-card__title" href="https://notoarta.com" target="_blank" rel="noopener">
+                <span>NotoArta · money tracker for couples</span>
+                <span class="build-card__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+                    <ul class="platforms" aria-label="Platform availability">
+          <li>
+            <a class="platform platform--available platform__link" href="https://play.google.com/store/apps/details?id=com.notoarta.app&amp;referrer=utm_source%3Dgoogle.com%26utm_medium%3Dreferral" target="_blank" rel="noopener"><svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M4.7 2.4v19.2l8.3-9.6z"/><path fill="#00f076" d="M4.7 2.4l11.9 6.9-3.6 2.7z"/><path fill="#ffce00" d="M16.6 9.3l4 2.3c.6.35.6 1.22 0 1.57l-4 2.3-3.6-2.7z"/><path fill="#ff3a44" d="M4.7 21.6l11.9-6.9-3.6-2.7z"/></svg><span class="platform__text"><span class="platform__action">Get it on</span><span class="platform__store">Google Play</span></span></a>
+          </li>
+          <li>
+            <span class="platform platform--waiting"><svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702z"/></svg><span class="platform__text"><span class="platform__action">Waiting on</span><span class="platform__store">App Store</span></span></span>
+          </li>
+        </ul>
+          </div>
+          
+        </div>
+        <footer class="win__status"><span>&copy; 2026 Mohammad Wildan Yanuar</span><span>Hand-written HTML &amp; CSS</span></footer>
+      </section>
+
+      <!-- ============================================================ MY WORKS -->
+      
+      <section class="win win--works" id="works" data-win data-title="My Works" aria-labelledby="works-title">
+        <header class="win__bar win__bar--teal">
+          <span class="win__title" id="works-title">C:\My Works</span>
+          <a class="win__x" href="#hello" aria-label="Close">✕</a>
+        </header>
+        <div class="win__menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+        <div class="win__body">
+          <ol class="menu folders" id="menu-works" aria-label="My works">
+                    <li>
+          <a class="menu__item folder" href="/work/oracle-to-jurnal-migration" data-view="work-accounting-migration">
+            <span class="folder__icon" aria-hidden="true"><span class="menu__key">1</span></span>
+            <span class="menu__label">The Accounting Migration</span>
+            <span class="menu__meta">ALAMI · Associate Product Manager · 2025</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu__item folder" href="/work/ojk-compliance-deadline" data-view="work-regulatory-deadline">
+            <span class="folder__icon" aria-hidden="true"><span class="menu__key">2</span></span>
+            <span class="menu__label">The Two-Month Deadline</span>
+            <span class="menu__meta">ALAMI · Associate Product Manager · Oct to Dec 2023</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu__item folder" href="/work/core-banking-migration" data-view="work-core-banking">
+            <span class="folder__icon" aria-hidden="true"><span class="menu__key">3</span></span>
+            <span class="menu__label">The Core Banking Campaign</span>
+            <span class="menu__meta">ALAMI · Associate Product Manager</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu__item folder" href="/work/mobile-top-up-bill-payments" data-view="work-bill-payments">
+            <span class="folder__icon" aria-hidden="true"><span class="menu__key">4</span></span>
+            <span class="menu__label">The Bill Payment Quest</span>
+            <span class="menu__meta">ALAMI (Hijra app) · Associate Product Manager · 2023</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu__item folder" href="/work/financing-origination-system-launch" data-view="work-fos-launch">
+            <span class="folder__icon" aria-hidden="true"><span class="menu__key">5</span></span>
+            <span class="menu__label">The Launch Unblock</span>
+            <span class="menu__meta">ALAMI (Hijra app) · Associate Product Manager · 2023</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu__item folder" href="/work/funder-agreement-update" data-view="work-agreement-update">
+            <span class="folder__icon" aria-hidden="true"><span class="menu__key">6</span></span>
+            <span class="menu__label">Updating Agreement Document</span>
+            <span class="menu__meta">ALAMI · Associate Product Manager · 2025</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu__item folder" href="/work/credit-scoring-rollout" data-view="work-credit-score-rollout">
+            <span class="folder__icon" aria-hidden="true"><span class="menu__key">7</span></span>
+            <span class="menu__label">The Credit Score Rollout</span>
+            <span class="menu__meta">ALAMI · Associate Product Manager · 2025</span>
+          </a>
+        </li>
+          </ol>
+        </div>
+        <footer class="win__status"><span>7 object(s)</span><span>Double-click? Nah, one click is fine.</span></footer>
+      </section>
+      
+
+      <!-- ============================================================ WORKS -->
+      
+            <article class="win win--notepad doc" id="work-fos-launch" data-win data-title="fos-launch.txt" data-url="/work/financing-origination-system-launch" data-page-title="Launching a Financing Origination System — Mohammad Wildan Yanuar" aria-labelledby="work-fos-launch-title">
+        <header class="win__bar">
+          <span class="win__title doc__path">fos-launch.txt — Note Pad</span>
+          <a class="win__x" href="#works" aria-label="Close">✕</a>
+        </header>
+        <div class="win__menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>
+        <div class="win__body">
+        <h1 class="doc__title" id="work-fos-launch-title" tabindex="-1">The Launch Unblock</h1>
+        <p class="doc__era">ALAMI (Hijra app) · Associate Product Manager · 2023 <span class="doc__status">complete</span></p>
+        <p class="doc__objective">Get the Financing Origination System, an internal system that processes financing up to disbursement, from built to in use: ran the stakeholder demo, prioritized the fix list, and wrote requirements for manual application entry so the system could be used without waiting for the customer app.</p>
+        <dl class="doc__meta">
+          <div class="doc__row">
+            <dt>Role</dt>
+            <dd>Led the stakeholder demo</dd>
+          </div>
+          <div class="doc__row">
+            <dt>Skills</dt>
+            <dd>
+              <ul class="tags">
+              <li class="tag">Internal Tools</li>
+              <li class="tag">Stakeholder Demo</li>
+              <li class="tag">Prioritization</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="doc__row">
+            <dt>Impact</dt>
+            <dd class="doc__impact">Manual entry shipped in 1 sprint (about 2 weeks); 70% of test users onboarded and gave feedback</dd>
+          </div>
+        </dl>
+        <p class="doc__actions">
+          <a class="btn btn--back" href="#works">← Back to My Works</a>
+        </p>
+        </div>
+      </article>
+      
+
+      <!-- ========================================================== CONTACT -->
+      
+      <section class="win win--contact doc" id="contact" data-win data-title="Contact" aria-labelledby="contact-title">
+        <header class="win__bar win__bar--dark">
+          <span class="win__title doc__path">Hello!</span>
+          <a class="win__x" href="#hello" aria-label="Close">✕</a>
+        </header>
+        <div class="win__body">
+          <div class="panel panel--contact">
+            <span class="planet planet--md planet--ringed" aria-hidden="true" style="--x:78%;--y:22%"></span>
+            <svg class="sparkle" aria-hidden="true" style="--x:14%;--y:20%;--s:26px"><use href="#sparkle"/></svg>
+            <h2 class="doc__title" id="contact-title" tabindex="-1">Let's work together!</h2>
+            <p class="contact__lede">Pick a channel — I usually reply within a day.</p>
+          </div>
+          <ul class="contact">
+                    <li class="contact__item">
+          <span class="contact__label">Email</span>
+          <a class="contact__link" href="mailto:workwithwilyan@gmail.com" data-copyable>workwithwilyan@gmail.com</a>
+        </li>
+        <li class="contact__item">
+          <span class="contact__label">LinkedIn</span>
+          <a class="contact__link" href="https://www.linkedin.com/in/mwildanyanuar/" target="_blank" rel="noopener">linkedin.com/in/mwildanyanuar</a>
+        </li>
+        <li class="contact__item">
+          <span class="contact__label">GitHub</span>
+          <a class="contact__link" href="https://github.com/DarkosidoWilyan" target="_blank" rel="noopener">github.com/DarkosidoWilyan</a>
+        </li>
+          </ul>
+          <p class="doc__actions">
+            <a class="btn btn--back" href="#hello">← Back home</a>
+          </p>
+        </div>
+      </section>
+      
+
+      <!-- ========================================================== CAT CAM -->
+      <section class="win win--catcam" id="catcam" data-win data-title="Cat Cam" aria-labelledby="catcam-title">
+        <header class="win__bar win__bar--teal">
+          <span class="win__title" id="catcam-title">Cat Cam</span>
+          <a class="win__x" href="#hello" aria-label="Close">✕</a>
+        </header>
+        <div class="win__body win__body--catcam">
+          <iframe class="catcam__frame" data-src="/catcam/index.html" title="Cat Cam webcam filter" allow="camera" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <footer class="win__status"><span>Camera runs locally in your browser</span><span>Meow.</span></footer>
+      </section>
+
+      </main>
+    </div>
+
+    <div class="taskbar" id="taskbar">
+      <button class="start" id="start" type="button" aria-expanded="false" aria-controls="start-menu">
+        <span class="start__logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Start
+      </button>
+      <div class="start-menu win" id="start-menu" hidden>
+        <div class="start-menu__banner" aria-hidden="true"><span>Mohammad Wildan Yanuar</span></div>
+        <div class="start-menu__body">
+          
+          <p class="start-menu__h">My Works</p>
+          <ul class="start-menu__list">
+            <li>
+              <a class="start-menu__item" href="/work/oracle-to-jurnal-migration" data-view="work-accounting-migration"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>The Accounting Migration</span></a>
+            </li>
+            <li>
+              <a class="start-menu__item" href="/work/ojk-compliance-deadline" data-view="work-regulatory-deadline"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>The Two-Month Deadline</span></a>
+            </li>
+            <li>
+              <a class="start-menu__item" href="/work/core-banking-migration" data-view="work-core-banking"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>The Core Banking Campaign</span></a>
+            </li>
+            <li>
+              <a class="start-menu__item" href="/work/mobile-top-up-bill-payments" data-view="work-bill-payments"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>The Bill Payment Quest</span></a>
+            </li>
+            <li>
+              <a class="start-menu__item" href="/work/financing-origination-system-launch" data-view="work-fos-launch"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>The Launch Unblock</span></a>
+            </li>
+            <li>
+              <a class="start-menu__item" href="/work/funder-agreement-update" data-view="work-agreement-update"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>Updating Agreement Document</span></a>
+            </li>
+            <li>
+              <a class="start-menu__item" href="/work/credit-scoring-rollout" data-view="work-credit-score-rollout"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>The Credit Score Rollout</span></a>
+            </li>
+          </ul>
+          <hr>
+          
+          <ul class="start-menu__list">
+            <li><a class="start-menu__item" href="#hello"><span class="ico ico--pc ico--sm" aria-hidden="true"></span><span>Hello World!</span></a></li>
+            <li><a class="start-menu__item" href="/#about" data-view="about"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>About me</span></a></li>
+            
+            <li><a class="start-menu__item" href="#contact"><span class="ico ico--mail ico--sm" aria-hidden="true"></span><span>Contact</span></a></li>
+            
+            <li><a class="start-menu__item" href="#catcam"><img class="ico ico--cat ico--sm" src="/assets/coneco.svg" alt="" width="50" height="50"><span>Cat Cam</span></a></li>
+            <li><button class="start-menu__item" type="button" data-intro-open><img class="ico ico--intro ico--sm" src="/assets/akward-intro-icon.png" alt="" width="50" height="50"><span>akward-intro.mp4</span></button></li>
+          </ul>
+          <hr>
+          <button class="start-menu__item" type="button" data-restart><span class="ico ico--power ico--sm" aria-hidden="true"></span><span>Restart…</span></button>
+        </div>
+      </div>
+      <div class="tasks" id="tasks" role="toolbar" aria-label="Open windows"></div>
+      <div class="tray"><time class="tray__clock" id="clock"></time></div>
+    </div>
+
+  </div>
+
+  <div class="intro-player" id="intro-player" hidden role="dialog" aria-modal="true" aria-labelledby="intro-player-title">
+    <div class="intro-player__bar">
+      <span id="intro-player-title">akward-intro.mp4</span>
+      <button class="intro-player__close" id="intro-close" type="button">Close ✕</button>
+    </div>
+    <video id="intro-video" src="/assets/akward-intro.mp4" poster="/assets/akward-intro-poster.jpg" controls playsinline preload="none" tabindex="0"></video>
+  </div>
+
+  <div class="curse" id="curse" hidden role="dialog" aria-modal="true" aria-labelledby="curse-title">
+    <button class="curse__skip" id="curse-skip" type="button">Skip</button>
+    <div class="curse__stage">
+      <div class="curse__crack" aria-hidden="true">
+        <div class="curse__helmet">
+          <img src="/assets/mascot.png" alt="" width="280" height="303">
+          <svg viewBox="0 0 280 303" aria-hidden="true">
+            <path d="M139 7 L132 52 L151 86 L128 122 L145 158"/>
+            <path d="M151 86 L190 70 L214 42"/>
+            <path d="M128 122 L82 108 L48 122"/>
+            <path d="M145 158 L177 198 L170 246"/>
+            <path d="M132 52 L95 34 L73 44"/>
+          </svg>
+        </div>
+        <p>helmet integrity: critical</p>
+      </div>
+      <div class="curse__angry">
+        <div class="curse__bear">
+          <img src="/assets/wilyan-space-mascot-angry-fire.svg?v=flame-2" alt="Angry space bear with flaming eyes" width="350" height="366">
+        </div>
+        <p class="curse__line curse__line--mad" id="curse-title">YOU BROKE MY HELMET.</p>
+        <p class="curse__line">Fine. I curse you… to become a cat.</p>
+        <button class="curse__become" id="curse-become" type="button">Become the cat</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

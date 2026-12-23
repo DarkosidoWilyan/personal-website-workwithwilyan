@@ -16,7 +16,7 @@ add a project, a skill, a timeline entry, or a link.
 | `tokens.css` | Design tokens: palette, fonts, spacing, motion | Rarely |
 | `style.css` | Page styles (imports `tokens.css`) | Rarely |
 | `script.js` | Progressive enhancement (window router, keyboard navigation, loading window, copy-email) | Rarely |
-| `index.html` | **Build output. Committed. Deploy this.** | Never — overwritten |
+| `index.html`, `work/`, `sitemap.xml`, `robots.txt` | **Build output. Committed. Deploy these.** | Never — overwritten |
 
 ## How to add a quest
 
@@ -37,7 +37,13 @@ Open `content.json` and add an entry to the `quests` array:
 ```
 
 Then run `node build.js`. That's it — the work appears as a new numbered
-folder in the **My Works** window and gets its own Note Pad window at `#work-<id>`.
+folder in the **My Works** window and gets its own page at `/work/<slug>`, which
+search engines can list separately. Opening the page shows the same desktop with
+that work's Note Pad window on top. Old `#work-<id>` links still work.
+
+Optional fields for that page: `slug` (its address; defaults to `id`), `pageTitle`
+and `pageDescription` (what search results show; they default to the work's own
+text). Changing a `slug` later breaks links to the old address.
 
 Rules of the schema:
 
@@ -55,6 +61,9 @@ The full schema, section by section:
 
 ```jsonc
 {
+  "site": {
+    "url": "https://www.workwithwilyan.com" // required — used for canonical links and the sitemap
+  },
   "player": {
     "name": "Mohammad Wildan Yanuar",   // required — title screen
     "class": "Product Manager",         // required — title screen
@@ -70,7 +79,7 @@ The full schema, section by section:
   "quests": [                           // empty array → section hidden
     {
       "title": "…", "objective": "…",   // required
-      "id": "accounting-migration",     // optional — deep-link anchor: #quest-accounting-migration
+      "id": "accounting-migration",     // optional — window id, and old #work-<id> links
       "status": "complete",             // optional — chip on the card ("complete" renders gold)
       "era": "ALAMI · Associate Product Manager", // optional — small line under the title
       "party": "Led end-to-end",        // optional — string OR array of strings
@@ -124,15 +133,17 @@ build failed: content.json has 1 problem(s):
   content.json: stats[2].level — must be an integer 1–5, got 7
 ```
 
-Commit both `content.json` and the regenerated `index.html`.
+Commit `content.json` together with the regenerated `index.html`, `work/`,
+`sitemap.xml` and `robots.txt`.
 
 ## How to deploy
 
-The site is fully static. `index.html` is the whole site — it opens correctly
-from any document root. Upload these files to your VPS:
+The site is fully static and must be served from the root of a domain. Upload
+these files to your VPS:
 
 ```
-index.html  style.css  tokens.css  script.js  (+ resume.pdf if you link one)
+index.html  work/  assets/  catcam/  sitemap.xml  robots.txt
+style.css  tokens.css  script.js  (+ resume.pdf if you link one)
 ```
 
 Example nginx block:
@@ -145,7 +156,7 @@ server {
     index index.html;
 
     location / {
-        try_files $uri $uri/ =404;
+        try_files $uri $uri/index.html $uri/ =404;
     }
 }
 ```
@@ -153,7 +164,7 @@ server {
 From your machine, a plain copy is enough:
 
 ```sh
-scp index.html style.css tokens.css script.js resume.pdf \
+scp -r index.html work assets catcam sitemap.xml robots.txt style.css tokens.css script.js \
   you@your-vps:/var/www/workwithwilyan/
 ```
 
@@ -169,8 +180,8 @@ computer, planets and sparkles. A "loading, hang tight!" window shows once per
 session, then the home screen shows a **Hello World!** window, About/Contact
 keycaps and a **My Works** window with one folder per work. Clicking a folder
 (or ←/→ + Enter, or number keys) opens that work as a Note Pad window; ✕ or Esc
-closes it. Every folder is a plain `#anchor` link, so without JavaScript the
-windows simply stack.
+closes it. Every folder is a plain link to that work's page, so everything stays
+reachable without JavaScript.
 
 On screen, quest fields are labelled for a portfolio: `party` → **Role**,
 `loot` → **Skills**, `xp` → **Impact**. `stats`, `worldMap`, `languages` and

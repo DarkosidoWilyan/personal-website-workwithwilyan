@@ -4,7 +4,8 @@
 /*
  * build.js — zero-dependency static build for the portfolio.
  *
- * Reads content.json + template.html, writes index.html.
+ * Reads content.json + template.html, writes index.html, one page per work
+ * (work/<slug>/index.html), sitemap.xml and robots.txt.
  * Run: node build.js
  *
  * Rules (see README.md):
@@ -22,6 +23,7 @@ const ROOT = __dirname;
 const CONTENT_PATH = path.join(ROOT, "content.json");
 const TEMPLATE_PATH = path.join(ROOT, "template.html");
 const OUTPUT_PATH = path.join(ROOT, "index.html");
+const WORK_DIR = path.join(ROOT, "work");
 
 /* ---------------------------------------------------------------- escaping */
 
@@ -112,6 +114,11 @@ function validateArraySection(name, value, checkItem) {
 }
 
 function validate(content) {
+  // site.url — required: canonical links and the sitemap need absolute URLs
+  if (!/^https?:\/\/[^\s/?#]+\/?$/.test(content.site?.url)) {
+    err("site.url", 'missing or invalid (expected an origin, e.g. "https://www.example.com")');
+  }
+
   // player — required
   if (typeof content.player !== "object" || content.player === null) {
     err("player", "missing (required object with name, class)");
@@ -138,6 +145,7 @@ function validate(content) {
   });
 
   // quests[]
+  const slugs = new Set();
   validateArraySection("quests", content.quests, (q, i) => {
     if (!isNonEmptyString(q.title)) err(`quests[${i}].title`, "missing (required non-empty string)");
     // objective is required UNLESS the quest gives a full STAR breakdown instead.
@@ -158,6 +166,16 @@ function validate(content) {
         err(`quests[${i}].id`, `letters, numbers, hyphens and underscores only, got ${JSON.stringify(q.id)}`);
       }
     }
+    if (isNonEmptyString(q.slug) && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(q.slug)) {
+      err(`quests[${i}].slug`, `lowercase letters, numbers and single hyphens only, got ${JSON.stringify(q.slug)}`);
+    }
+    if (optString(`quests[${i}].slug`, q.slug)) {
+      const slug = workSlug(q, i);
+      if (slugs.has(slug)) err(`quests[${i}].slug`, `"${slug}" is already used by another quest`);
+      slugs.add(slug);
+    }
+    optString(`quests[${i}].pageTitle`, q.pageTitle);
+    optString(`quests[${i}].pageDescription`, q.pageDescription);
     optString(`quests[${i}].status`, q.status);
     optString(`quests[${i}].era`, q.era);
     // party: non-empty string OR array of non-empty strings
@@ -258,6 +276,22 @@ function workId(q, i) {
   return isNonEmptyString(q.id) ? `work-${q.id}` : `work-${i + 1}`;
 }
 
+/** URL segment for a work: `slug`, else `id`, else its number. */
+function workSlug(q, i) {
+  if (isNonEmptyString(q.slug)) return q.slug;
+  return isNonEmptyString(q.id) ? String(q.id).toLowerCase() : String(i + 1);
+}
+
+const workPath = (q, i) => `/work/${workSlug(q, i)}`;
+
+function homeTitle(content) {
+  return `${content.player.name} — ${content.player.class}`;
+}
+
+function workPageTitle(q, content) {
+  return `${isNonEmptyString(q.pageTitle) ? q.pageTitle : q.title} — ${content.player.name}`;
+}
+
 function renderStat(s) {
   const cells = Array.from({ length: 5 }, (_, k) =>
     `<i${k < s.level ? ' class="on"' : ""}></i>`
@@ -281,7 +315,7 @@ function renderQuestMenu(q, i) {
     : "";
   return [
     `        <li>`,
-    `          <a class="menu__item folder" href="#${esc(id)}" data-view="${esc(id)}">`,
+    `          <a class="menu__item folder" href="${esc(workPath(q, i))}" data-view="${esc(id)}">`,
     `            <span class="folder__icon" aria-hidden="true"><span class="menu__key">${i + 1}</span></span>`,
     `            <span class="menu__label">${esc(q.title)}</span>${era}`,
     `          </a>`,
@@ -290,8 +324,9 @@ function renderQuestMenu(q, i) {
 }
 
 /** Note Pad window for a work. */
-function renderQuest(q, i) {
+function renderQuest(q, i, content, page) {
   const id = workId(q, i);
+  const heading = page ? "h1" : "h2";
   const fileName = (isNonEmptyString(q.id) ? q.id : `work-${i + 1}`).toLowerCase();
 
   const eraBits = [];
@@ -361,14 +396,14 @@ function renderQuest(q, i) {
     : "";
 
   return [
-    `      <article class="win win--notepad doc" id="${esc(id)}" data-win data-title="${esc(fileName)}.txt" aria-labelledby="${esc(id)}-title">`,
+    `      <article class="win win--notepad doc" id="${esc(id)}" data-win data-title="${esc(fileName)}.txt" data-url="${esc(workPath(q, i))}" data-page-title="${esc(workPageTitle(q, content))}" aria-labelledby="${esc(id)}-title">`,
     `        <header class="win__bar">`,
     `          <span class="win__title doc__path">${esc(fileName)}.txt — Note Pad</span>`,
     `          <a class="win__x" href="#works" aria-label="Close">✕</a>`,
     `        </header>`,
     `        <div class="win__menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>`,
     `        <div class="win__body">`,
-    `        <h2 class="doc__title" id="${esc(id)}-title" tabindex="-1">${esc(q.title)}</h2>${era}${body}${meta}`,
+    `        <${heading} class="doc__title" id="${esc(id)}-title" tabindex="-1">${esc(q.title)}</${heading}>${era}${body}${meta}`,
     `        <p class="doc__actions">`,
     `          <a class="btn btn--back" href="#works">← Back to My Works</a>${link}`,
     `        </p>`,
@@ -504,21 +539,37 @@ function renderQuestStart(q, i) {
   const id = workId(q, i);
   return [
     `            <li>`,
-    `              <a class="start-menu__item" href="#${esc(id)}"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>${esc(q.title)}</span></a>`,
+    `              <a class="start-menu__item" href="${esc(workPath(q, i))}" data-view="${esc(id)}"><span class="ico ico--doc ico--sm" aria-hidden="true"></span><span>${esc(q.title)}</span></a>`,
     `            </li>`,
   ].join("\n");
 }
 
-function build(template, content) {
+/**
+ * Renders the home page, or, when `page` is a quest index, that work's own page.
+ * A work page carries only its own work; script.js loads the other windows from
+ * the home page when a visitor opens them.
+ */
+function build(template, content, page = null) {
+  const work = page === null ? null : content.quests[page];
+  const siteUrl = content.site.url.replace(/\/$/, "");
+  const tagline = isNonEmptyString(content.player.tagline) ? content.player.tagline : homeTitle(content);
+  const workDescription = work && [work.pageDescription, work.objective, work.result, tagline].find(isNonEmptyString);
   const computed = {
-    "meta.description": isNonEmptyString(get(content, "player.tagline"))
-      ? get(content, "player.tagline")
-      : `${get(content, "player.name") || ""} — ${get(content, "player.class") || ""}`.trim(),
+    "home.title": homeTitle(content),
+    "page.title": work ? workPageTitle(work, content) : homeTitle(content),
+    "page.description": work ? workDescription : tagline,
+    "page.url": siteUrl + (work ? workPath(work, page) : "/"),
+    "page.type": work ? "article" : "website",
+    "page.window": work ? workId(work, page) : "",
+    "page.nameTag": work ? "p" : "h1",
     year: String(new Date().getFullYear()),
     worksCount: String((content.quests || []).length),
   };
 
-  let html = template;
+  let html = template.replace(
+    /[ \t]*<!--\s*@homeOnly\s*-->\n([\s\S]*?)[ \t]*<!--\s*\/@homeOnly\s*-->\n/g,
+    (match, inner) => (work ? "" : inner)
+  );
 
   // 0. "Now building" card links to the current project when it has a safe link.
   const cq = content.currentQuest || {};
@@ -565,7 +616,10 @@ function build(template, content) {
             warn(`@items:${key}.${variant} has no item renderer — dropped`);
             return "";
           }
-          return value.map(render).join("\n");
+          return value
+            .map((item, i) => (render === renderQuest && work && i !== page ? null : render(item, i, content, work)))
+            .filter((item) => item !== null)
+            .join("\n");
         }
       );
     }
@@ -584,6 +638,9 @@ function build(template, content) {
     return esc(value);
   });
 
+  // 4. Work pages have no About window: point its links at the home page's.
+  if (work) html = html.replace(/href="#about"/g, 'href="/#about" data-view="about"');
+
   return html;
 }
 
@@ -596,6 +653,49 @@ const ITEM_RENDERERS = {
   languages: renderLanguage,
   contact: renderContact,
 };
+
+/* ------------------------------------------------------------------ output */
+
+/** Removes generated pages of works that were renamed or deleted. */
+function removeStalePages(current) {
+  if (!fs.existsSync(WORK_DIR)) return;
+  for (const name of fs.readdirSync(WORK_DIR)) {
+    const dir = path.join(WORK_DIR, name);
+    if (current.has(name) || !fs.statSync(dir).isDirectory()) continue;
+    if (fs.readdirSync(dir).some((file) => file !== "index.html")) {
+      warn(`work/${name} has files the build did not create — left in place`);
+      continue;
+    }
+    fs.rmSync(dir, { recursive: true });
+    warn(`removed work/${name} — links to it no longer work`);
+  }
+}
+
+function writeWorkPages(template, content) {
+  const quests = content.quests || [];
+  removeStalePages(new Set(quests.map(workSlug)));
+  quests.forEach((q, i) => {
+    const dir = path.join(WORK_DIR, workSlug(q, i));
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), build(template, content, i));
+  });
+}
+
+function writeCrawlerFiles(content) {
+  const siteUrl = content.site.url.replace(/\/$/, "");
+  const urls = ["/", ...(content.quests || []).map(workPath)];
+  fs.writeFileSync(
+    path.join(ROOT, "sitemap.xml"),
+    [
+      `<?xml version="1.0" encoding="UTF-8"?>`,
+      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+      ...urls.map((url) => `  <url><loc>${esc(siteUrl + url)}</loc></url>`),
+      `</urlset>`,
+      ``,
+    ].join("\n")
+  );
+  fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+}
 
 /* --------------------------------------------------------------------- main */
 
@@ -630,6 +730,8 @@ function main() {
   const html = build(template, content);
 
   fs.writeFileSync(OUTPUT_PATH, html);
+  writeWorkPages(template, content);
+  writeCrawlerFiles(content);
 
   const counts = [
     `${(content.stats || []).length} stats`,
@@ -638,7 +740,7 @@ function main() {
     `${(content.languages || []).length} languages`,
     `${(content.contact || []).length} contacts`,
   ].join(" · ");
-  console.log(`built index.html (${counts})`);
+  console.log(`built index.html, ${(content.quests || []).length} work pages, sitemap.xml, robots.txt (${counts})`);
   warnings.forEach((w) => console.warn(w));
 }
 

@@ -3,23 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{player.name}} — {{player.class}}</title>
-  <meta name="description" content="{{meta.description}}">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <link rel="canonical" href="{{page.url}}">
+  <meta property="og:type" content="{{page.type}}">
+  <meta property="og:site_name" content="{{player.name}}">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{page.url}}">
   <meta name="theme-color" content="#2f80ed">
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261216-buildcard-fit">
+  <link rel="stylesheet" href="/style.css?v=20261216-buildcard-fit">
   <script>document.documentElement.classList.add("js");</script>
-  <script type="module" src="script.js?v=20261128-flame"></script>
+  <script type="module" src="/script.js?v=20261223-work-pages"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body data-home-title="{{home.title}}" data-page-window="{{page.window}}">
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="sparkle" viewBox="0 0 40 40">
@@ -34,7 +40,7 @@
         <span class="win__x">✕</span>
       </header>
       <div class="win__body">
-        <img class="boot__bear" src="assets/mascot.png" alt="" width="96" height="104">
+        <img class="boot__bear" src="/assets/mascot.png" alt="" width="96" height="104">
         <p class="boot__line">Opening {{worksCount}} works…</p>
         <div class="progress"><span></span></div>
         <p class="boot__skip">Click or press any key to skip</p>
@@ -61,7 +67,7 @@
 
       <div class="buddy" id="buddy">
         <p class="buddy__say" id="buddy-say" role="status" aria-live="polite" hidden></p>
-        <button class="buddy__bear" id="buddy-bear" type="button" aria-label="Space bear: tap for a tip, or drag and throw it"><img src="assets/mascot.png" alt="" draggable="false" width="140" height="152"><span class="buddy__lid buddy__lid--l"></span><span class="buddy__lid buddy__lid--r"></span></button>
+        <button class="buddy__bear" id="buddy-bear" type="button" aria-label="Space bear: tap for a tip, or drag and throw it"><img src="/assets/mascot.png" alt="" draggable="false" width="140" height="152"><span class="buddy__lid buddy__lid--l"></span><span class="buddy__lid buddy__lid--r"></span></button>
       </div>
 
       <nav class="icons" aria-label="Desktop">
@@ -73,8 +79,8 @@
         <!-- @section:contact -->
         <a class="icon" href="#contact"><span class="ico ico--mail" aria-hidden="true"></span><span class="icon__label">Contact</span></a>
         <!-- /@section:contact -->
-        <a class="icon" href="#catcam"><img class="ico ico--cat" src="assets/coneco.svg" alt="" width="50" height="50"><span class="icon__label">Cat Cam</span></a>
-        <button class="icon" type="button" data-intro-open><img class="ico ico--intro" src="assets/akward-intro-icon.png" alt="" width="50" height="50"><span class="icon__label">akward-intro.mp4</span></button>
+        <a class="icon" href="#catcam"><img class="ico ico--cat" src="/assets/coneco.svg" alt="" width="50" height="50"><span class="icon__label">Cat Cam</span></a>
+        <button class="icon" type="button" data-intro-open><img class="ico ico--intro" src="/assets/akward-intro-icon.png" alt="" width="50" height="50"><span class="icon__label">akward-intro.mp4</span></button>
       </nav>
 
       <main class="windows" id="windows">
@@ -91,7 +97,7 @@
             <span class="planet planet--xs" aria-hidden="true" style="--x:93%;--y:46%"></span>
             <svg class="sparkle" aria-hidden="true" style="--x:62%;--y:14%;--s:18px"><use href="#sparkle"/></svg>
             <p class="panel__eyebrow">Hi, I'm</p>
-            <h1 class="hello__name">{{player.name}}</h1>
+            <{{page.nameTag}} class="hello__name">{{player.name}}</{{page.nameTag}}>
             <p class="hello__class">{{player.class}}</p>
           </div>
           <!-- @optional:player.tagline -->
@@ -144,6 +150,7 @@
       <!-- @items:quests -->
       <!-- /@section:quests -->
 
+      <!-- @homeOnly -->
       <!-- ============================================================ ABOUT -->
       <section class="win win--about doc" id="about" data-win data-title="About me" aria-labelledby="about-title">
         <header class="win__bar">
@@ -205,6 +212,7 @@
         </div>
       </section>
 
+      <!-- /@homeOnly -->
       <!-- ========================================================== CONTACT -->
       <!-- @section:contact -->
       <section class="win win--contact doc" id="contact" data-win data-title="Contact" aria-labelledby="contact-title">
@@ -236,7 +244,7 @@
           <a class="win__x" href="#hello" aria-label="Close">✕</a>
         </header>
         <div class="win__body win__body--catcam">
-          <iframe class="catcam__frame" data-src="catcam/index.html" title="Cat Cam webcam filter" allow="camera" referrerpolicy="no-referrer"></iframe>
+          <iframe class="catcam__frame" data-src="/catcam/index.html" title="Cat Cam webcam filter" allow="camera" referrerpolicy="no-referrer"></iframe>
         </div>
         <footer class="win__status"><span>Camera runs locally in your browser</span><span>Meow.</span></footer>
       </section>
@@ -264,8 +272,8 @@
             <!-- @section:contact -->
             <li><a class="start-menu__item" href="#contact"><span class="ico ico--mail ico--sm" aria-hidden="true"></span><span>Contact</span></a></li>
             <!-- /@section:contact -->
-            <li><a class="start-menu__item" href="#catcam"><img class="ico ico--cat ico--sm" src="assets/coneco.svg" alt="" width="50" height="50"><span>Cat Cam</span></a></li>
-            <li><button class="start-menu__item" type="button" data-intro-open><img class="ico ico--intro ico--sm" src="assets/akward-intro-icon.png" alt="" width="50" height="50"><span>akward-intro.mp4</span></button></li>
+            <li><a class="start-menu__item" href="#catcam"><img class="ico ico--cat ico--sm" src="/assets/coneco.svg" alt="" width="50" height="50"><span>Cat Cam</span></a></li>
+            <li><button class="start-menu__item" type="button" data-intro-open><img class="ico ico--intro ico--sm" src="/assets/akward-intro-icon.png" alt="" width="50" height="50"><span>akward-intro.mp4</span></button></li>
           </ul>
           <hr>
           <button class="start-menu__item" type="button" data-restart><span class="ico ico--power ico--sm" aria-hidden="true"></span><span>Restart…</span></button>
@@ -282,7 +290,7 @@
       <span id="intro-player-title">akward-intro.mp4</span>
       <button class="intro-player__close" id="intro-close" type="button">Close ✕</button>
     </div>
-    <video id="intro-video" src="assets/akward-intro.mp4" poster="assets/akward-intro-poster.jpg" controls playsinline preload="none" tabindex="0"></video>
+    <video id="intro-video" src="/assets/akward-intro.mp4" poster="/assets/akward-intro-poster.jpg" controls playsinline preload="none" tabindex="0"></video>
   </div>
 
   <div class="curse" id="curse" hidden role="dialog" aria-modal="true" aria-labelledby="curse-title">
@@ -290,7 +298,7 @@
     <div class="curse__stage">
       <div class="curse__crack" aria-hidden="true">
         <div class="curse__helmet">
-          <img src="assets/mascot.png" alt="" width="280" height="303">
+          <img src="/assets/mascot.png" alt="" width="280" height="303">
           <svg viewBox="0 0 280 303" aria-hidden="true">
             <path d="M139 7 L132 52 L151 86 L128 122 L145 158"/>
             <path d="M151 86 L190 70 L214 42"/>
@@ -303,7 +311,7 @@
       </div>
       <div class="curse__angry">
         <div class="curse__bear">
-          <img src="assets/wilyan-space-mascot-angry-fire.svg?v=flame-2" alt="Angry space bear with flaming eyes" width="350" height="366">
+          <img src="/assets/wilyan-space-mascot-angry-fire.svg?v=flame-2" alt="Angry space bear with flaming eyes" width="350" height="366">
         </div>
         <p class="curse__line curse__line--mad" id="curse-title">YOU BROKE MY HELMET.</p>
         <p class="curse__line">Fine. I curse you… to become a cat.</p>
