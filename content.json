@@ -1,4 +1,7 @@
 {
+  "site": {
+    "url": "https://www.workwithwilyan.com"
+  },
   "player": {
     "name": "Mohammad Wildan Yanuar",
     "class": "Product Manager",
@@ -53,6 +56,9 @@
   "quests": [
     {
       "id": "accounting-migration",
+      "slug": "oracle-to-jurnal-migration",
+      "pageTitle": "Oracle to Jurnal accounting migration",
+      "pageDescription": "How Mohammad Wildan Yanuar led ALAMI's accounting migration from Oracle to Jurnal: 100% of journal vouchers moved, about IDR 1.6 billion a year saved.",
       "title": "The Accounting Migration",
       "status": "complete",
       "era": "ALAMI · Associate Product Manager · 2025",
@@ -71,6 +77,9 @@
     },
     {
       "id": "regulatory-deadline",
+      "slug": "ojk-compliance-deadline",
+      "pageTitle": "Meeting OJK requirements in two months",
+      "pageDescription": "How Mohammad Wildan Yanuar led the product work at ALAMI to meet three OJK requirements in 2 months: credit scoring, registration and digital contracts.",
       "title": "The Two-Month Deadline",
       "status": "complete",
       "era": "ALAMI · Associate Product Manager · Oct to Dec 2023",
@@ -89,6 +98,9 @@
     },
     {
       "id": "core-banking",
+      "slug": "core-banking-migration",
+      "pageTitle": "Core banking migration: AML requirements and UAT",
+      "pageDescription": "Mohammad Wildan Yanuar's work on ALAMI's core banking migration: requirements for the connected anti-money-laundering (AML) system and UAT after cutover.",
       "title": "The Core Banking Campaign",
       "status": "complete",
       "era": "ALAMI · Associate Product Manager",
@@ -104,6 +116,9 @@
     },
     {
       "id": "bill-payments",
+      "slug": "mobile-top-up-bill-payments",
+      "pageTitle": "Mobile top-up and data packages in the Hijra app",
+      "pageDescription": "How Mohammad Wildan Yanuar added mobile top-up and data packages to the Hijra app, from requirements to biller partner testing: 300+ transactions a month.",
       "title": "The Bill Payment Quest",
       "status": "complete",
       "era": "ALAMI (Hijra app) · Associate Product Manager · 2023",
@@ -122,6 +137,9 @@
     },
     {
       "id": "fos-launch",
+      "slug": "financing-origination-system-launch",
+      "pageTitle": "Launching a Financing Origination System",
+      "pageDescription": "How Mohammad Wildan Yanuar helped get ALAMI's Financing Origination System into use: stakeholder demo, prioritized fixes and manual application entry.",
       "title": "The Launch Unblock",
       "status": "complete",
       "era": "ALAMI (Hijra app) · Associate Product Manager · 2023",
@@ -137,6 +155,9 @@
     },
     {
       "id": "agreement-update",
+      "slug": "funder-agreement-update",
+      "pageTitle": "Updating the Funder umbrella agreement",
+      "pageDescription": "How Mohammad Wildan Yanuar led ALAMI's Funder agreement update: requirements for new clauses and signing, a cost analysis, risk mapping and staged release.",
       "title": "Updating Agreement Document",
       "status": "complete",
       "era": "ALAMI · Associate Product Manager · 2025",
@@ -155,6 +176,9 @@
     },
     {
       "id": "credit-score-rollout",
+      "slug": "credit-scoring-rollout",
+      "pageTitle": "Rolling out a new credit scoring model to Funders",
+      "pageDescription": "How Mohammad Wildan Yanuar led the rollout of ALAMI's new credit scoring model to Funders: 40+ rating parameters, with few complaints.",
       "title": "The Credit Score Rollout",
       "status": "complete",
       "era": "ALAMI · Associate Product Manager · 2025",

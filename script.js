@@ -6,7 +6,11 @@
  *
  *  - Window manager: open / focus / minimize / close / drag ([data-win]).
  *  - Taskbar: one button per open window, Start menu, clock.
- *  - The URL hash follows the focused window, so #work-<id> deep-links work.
+ *  - The URL follows the focused window: works have their own page
+ *    (/work/<slug>), other windows a hash on the home page (/#about).
+ *    Old #work-<id> links still open the right window.
+ *  - A work page only contains its own work; the windows it lacks are loaded
+ *    from the home page when first opened.
  *  - Keyboard: Esc closes the top window, number keys open a work,
  *    A / C / W open About / Contact / My Works, arrows move between folders.
  *  - Loading window once per browser session (skipped for reduced motion).
@@ -85,10 +89,14 @@ function move(win, left, top) {
 
 /* ----------------------------------------------------------- window manager */
 
-function syncHash() {
+function syncUrl() {
   const top = topWin();
-  const url = top ? `#${top.id}` : location.pathname + location.search;
-  if ((top ? `#${top.id}` : "") !== location.hash) history.replaceState(null, "", url);
+  const path = top?.dataset.url || "/";
+  const hash = top && !top.dataset.url ? `#${top.id}` : "";
+  document.title = top?.dataset.pageTitle || document.body.dataset.homeTitle;
+  if (path !== location.pathname || hash !== location.hash) {
+    history.replaceState(null, "", path + location.search + hash);
+  }
 }
 
 function focusInside(win) {
@@ -108,7 +116,7 @@ function raise(win, { focus = false } = {}) {
   WINS.forEach((w) => w.classList.toggle("is-top", w === win));
   if (focus) focusInside(win);
   renderTasks();
-  syncHash();
+  syncUrl();
 }
 
 function openWin(win, { focus = true, target = null } = {}) {
@@ -137,7 +145,7 @@ function afterHide(win) {
   if (next) raise(next, { focus: true });
   else {
     renderTasks();
-    syncHash();
+    syncUrl();
     START.focus({ preventScroll: true });
   }
 }
@@ -205,29 +213,27 @@ function renderTasks() {
   );
 }
 
-function initDrag() {
-  WINS.forEach((win) => {
-    const bar = win.querySelector(".win__bar");
-    if (!bar) return;
-    bar.addEventListener("pointerdown", (e) => {
-      if (compact.matches || e.button !== 0 || e.target.closest("a, button")) return;
-      e.preventDefault();
-      raise(win);
-      const dx = e.clientX - win.offsetLeft;
-      const dy = e.clientY - win.offsetTop;
-      bar.setPointerCapture(e.pointerId);
-      win.classList.add("is-dragging");
-      const onMove = (ev) => move(win, ev.clientX - dx, ev.clientY - dy);
-      const onUp = () => {
-        win.classList.remove("is-dragging");
-        bar.removeEventListener("pointermove", onMove);
-        bar.removeEventListener("pointerup", onUp);
-        bar.removeEventListener("pointercancel", onUp);
-      };
-      bar.addEventListener("pointermove", onMove);
-      bar.addEventListener("pointerup", onUp);
-      bar.addEventListener("pointercancel", onUp);
-    });
+function addDrag(win) {
+  const bar = win.querySelector(".win__bar");
+  if (!bar) return;
+  bar.addEventListener("pointerdown", (e) => {
+    if (compact.matches || e.button !== 0 || e.target.closest("a, button")) return;
+    e.preventDefault();
+    raise(win);
+    const dx = e.clientX - win.offsetLeft;
+    const dy = e.clientY - win.offsetTop;
+    bar.setPointerCapture(e.pointerId);
+    win.classList.add("is-dragging");
+    const onMove = (ev) => move(win, ev.clientX - dx, ev.clientY - dy);
+    const onUp = () => {
+      win.classList.remove("is-dragging");
+      bar.removeEventListener("pointermove", onMove);
+      bar.removeEventListener("pointerup", onUp);
+      bar.removeEventListener("pointercancel", onUp);
+    };
+    bar.addEventListener("pointermove", onMove);
+    bar.addEventListener("pointerup", onUp);
+    bar.addEventListener("pointercancel", onUp);
   });
 }
 
@@ -248,7 +254,7 @@ function initStart() {
     try {
       sessionStorage.removeItem(BOOT_KEY);
     } catch {}
-    location.href = location.pathname + location.search;
+    location.href = "/" + location.search;
   });
 }
 
@@ -275,11 +281,54 @@ function hashId(hash) {
   }
 }
 
+/** Window (or element) id an in-page link points at, "" for any other link. */
+function linkId(link) {
+  const href = link.getAttribute("href");
+  return link.dataset.view || (href.startsWith("#") ? hashId(href) : "");
+}
+
+let homeWindows = null;
+
+/** The home page's windows by id, fetched once. */
+function loadHomeWindows() {
+  homeWindows ??= fetch("/")
+    .then((res) => {
+      if (!res.ok) throw new Error(`home page: ${res.status}`);
+      return res.text();
+    })
+    .then((html) => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      return new Map(Array.from(doc.querySelectorAll("[data-win]"), (win) => [win.id, win]));
+    })
+    .catch((error) => {
+      homeWindows = null;
+      throw error;
+    });
+  return homeWindows;
+}
+
+/** Opens a window by id, loading it first when this page does not have it. */
+async function openById(id, href = `/#${id}`) {
+  if (!winFor(id)) {
+    try {
+      const win = (await loadHomeWindows()).get(id);
+      if (!win) throw new Error(`no window "${id}"`);
+      if (!winFor(id)) {
+        document.getElementById("windows").append(win);
+        WINS.push(win);
+        setupWin(win);
+      }
+    } catch {
+      location.href = href;
+      return;
+    }
+  }
+  openWin(winFor(id), { target: document.getElementById(id) });
+}
+
 function openFromHash() {
   const id = hashId(location.hash);
-  const target = id ? document.getElementById(id) : null;
-  const win = winFor(id);
-  if (win) openWin(win, { target });
+  if (winFor(id)) openById(id);
 }
 
 function initLinks() {
@@ -291,7 +340,7 @@ function initLinks() {
       openIntro();
       return;
     }
-    const link = e.target.closest('a[href^="#"]');
+    const link = e.target.closest('a[href^="#"], a[data-view]');
     if (!link) return;
     const ownWin = link.closest("[data-win]");
 
@@ -301,13 +350,13 @@ function initLinks() {
       return;
     }
 
-    const id = hashId(link.getAttribute("href"));
+    const id = linkId(link);
     const win = winFor(id);
-    if (!win) return;
+    if (!win && !link.dataset.view) return;
     e.preventDefault();
     if (!START_MENU.hidden) toggleStart(false);
     if (ownWin && link.classList.contains("btn--back") && ownWin !== win) closeWin(ownWin);
-    openWin(win, { target: document.getElementById(id) });
+    openById(id, link.href);
   });
 
   document.addEventListener("click", (e) => {
@@ -315,18 +364,30 @@ function initLinks() {
     if (min) minimizeWin(min.closest("[data-win]"));
   });
 
-  WINS.forEach((win) => {
-    win.addEventListener("pointerdown", () => {
-      if (stack[stack.length - 1] !== win) raise(win);
-    });
-    win.addEventListener("focusin", () => {
-      if (isOpen(win) && !isMin(win) && stack[stack.length - 1] !== win) raise(win);
-    });
-  });
+  // Fetch missing windows as soon as a link to one is hovered or focused.
+  const warmUp = (e) => {
+    const link = e.target.closest?.("a[data-view]");
+    if (link && !winFor(link.dataset.view)) loadHomeWindows().catch(() => {});
+  };
+  document.addEventListener("pointerover", warmUp);
+  document.addEventListener("focusin", warmUp);
 
   window.addEventListener("hashchange", openFromHash);
   window.addEventListener("resize", () => {
     opened.forEach((w) => move(w, w.offsetLeft, w.offsetTop));
+  });
+}
+
+/** One-time wiring for a window, whether in the page or loaded later. */
+function setupWin(win) {
+  win.tabIndex = -1;
+  addMinimize(win);
+  addDrag(win);
+  win.addEventListener("pointerdown", () => {
+    if (stack[stack.length - 1] !== win) raise(win);
+  });
+  win.addEventListener("focusin", () => {
+    if (isOpen(win) && !isMin(win) && stack[stack.length - 1] !== win) raise(win);
   });
 }
 
@@ -382,14 +443,14 @@ function initKeyboard() {
     const n = Number.parseInt(e.key, 10);
     if (n >= 1 && n <= FOLDERS.length) {
       e.preventDefault();
-      openWin(winFor(FOLDERS[n - 1].getAttribute("href").slice(1)));
+      openById(FOLDERS[n - 1].dataset.view, FOLDERS[n - 1].href);
       return;
     }
 
-    const win = winFor(SHORTCUTS[e.key.toLowerCase()]);
-    if (win) {
+    const id = SHORTCUTS[e.key.toLowerCase()];
+    if (id && (winFor(id) || document.querySelector(`a[data-view="${id}"]`))) {
       e.preventDefault();
-      openWin(win);
+      openById(id);
     }
   });
 }
@@ -402,7 +463,7 @@ function initBoot() {
   try {
     booted = sessionStorage.getItem(BOOT_KEY) === "1";
   } catch {}
-  if (!boot || booted || reducedMotion.matches || location.hash !== "") return;
+  if (!boot || booted || reducedMotion.matches || location.hash !== "" || document.body.dataset.pageWindow) return;
 
   const html = document.documentElement;
   html.classList.add("is-booting");
@@ -771,13 +832,9 @@ function initCopyEmail() {
 /* ------------------------------------------------------------------- init */
 
 if (SCREEN && TASKS && START && START_MENU && WINS.length > 0) {
-  WINS.forEach((win) => {
-    win.tabIndex = -1;
-    addMinimize(win);
-  });
+  WINS.forEach(setupWin);
   initBoot();
   initLinks();
-  initDrag();
   initStart();
   initClock();
   initBuddy();
@@ -786,13 +843,13 @@ if (SCREEN && TASKS && START && START_MENU && WINS.length > 0) {
   initKeyboard();
   initCopyEmail();
 
-  const deepId = hashId(location.hash);
+  const deepId = hashId(location.hash) || document.body.dataset.pageWindow;
   const deepLink = winFor(deepId);
   const works = document.getElementById("works");
   const hello = document.getElementById("hello");
   if (works && works !== deepLink) openWin(works, { focus: false });
   if (hello && (!deepLink || compact.matches === false)) openWin(hello, { focus: false });
   if (deepLink) openWin(deepLink, { target: document.getElementById(deepId) });
-  else history.replaceState(null, "", location.pathname + location.search);
+  else history.replaceState(null, "", "/" + location.search);
   buddyReady = true;
 }
